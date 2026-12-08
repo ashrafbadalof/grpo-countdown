@@ -1,0 +1,46 @@
+[project]
+name = "countdown"
+version = "0.1.0"
+description = "GRPO vs SFT on Countdown arithmetic puzzles with a small LoRA model"
+readme = "README.md"
+requires-python = ">=3.11,<3.12"
+# Pinned together: vllm 0.34.0 requires torch==2.14.0 and transformers<5.23,
+# and trl 1.19.0 supports vllm >=0.23,<0.35.
+dependencies = [
+    "torch==2.14.0",
+    "transformers==5.22.2",
+    "trl==1.19.0",
+    "peft==0.22.0",
+    "accelerate==1.16.0",
+    "datasets==5.2.0",
+    "pyyaml==6.0.4",
+    "tensorboard==2.22.0",
+]
+
+[project.optional-dependencies]
+# vLLM is Linux-only (Kaggle/Colab). Install with: pip install -e ".[vllm]"
+vllm = ["vllm==0.34.0; sys_platform == 'linux'"]
+
+[dependency-groups]
+dev = [
+    "pytest==9.2.0",
+    "ipykernel",
+]
+
+[build-system]
+requires = ["uv_build>=0.10.8,<0.11"]
+build-backend = "uv_build"
+
+# PyPI's Windows torch wheel is CPU-only. Locally use the CUDA 12.6 build
+# (the laptop driver 566.07 supports up to CUDA 12.7). On Linux, torch comes
+# from PyPI (CUDA 13 build: supports T4, not P100).
+[[tool.uv.index]]
+name = "pytorch-cu126"
+url = "https://download.pytorch.org/whl/cu126"
+explicit = true
+
+[tool.uv.sources]
+torch = [{ index = "pytorch-cu126", marker = "sys_platform == 'win32'" }]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

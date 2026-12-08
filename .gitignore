@@ -1,0 +1,37 @@
+# Personal working notes
+CLAUDE.md
+PLAN.md
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+uv.lock
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Secrets
+.env
+.env.*
+
+# Training artefacts (checkpoints go to the private HF Hub repo, not git)
+checkpoints/
+outputs/
+runs/
+wandb/
+*.safetensors
+*.bin
+*.pt
+*.pth
+*.ckpt
+results/*/checkpoint-*/
+results/*/tb/
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
