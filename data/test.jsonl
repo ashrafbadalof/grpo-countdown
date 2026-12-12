@@ -1,0 +1,500 @@
+{"id": "test-00000", "numbers": [1, 63, 2, 55], "target": 86, "solution": "55 - ((1 - 63) / 2)"}
+{"id": "test-00001", "numbers": [33, 48, 53, 71], "target": 2, "solution": "(71 + (48 - 53)) / 33"}
+{"id": "test-00002", "numbers": [7, 16, 89, 48], "target": 3, "solution": "(7 + 89) / (48 - 16)"}
+{"id": "test-00003", "numbers": [52, 74, 69], "target": 47, "solution": "69 + (52 - 74)"}
+{"id": "test-00004", "numbers": [2, 20, 38], "target": 2, "solution": "(2 * 20) - 38"}
+{"id": "test-00005", "numbers": [14, 75, 79], "target": 18, "solution": "79 + (14 - 75)"}
+{"id": "test-00006", "numbers": [66, 65, 98], "target": 98, "solution": "98 / (66 - 65)"}
+{"id": "test-00007", "numbers": [89, 4, 19], "target": 66, "solution": "(89 - 4) - 19"}
+{"id": "test-00008", "numbers": [24, 5, 9, 74], "target": 54, "solution": "(9 + 74) - (24 + 5)"}
+{"id": "test-00009", "numbers": [35, 8, 66, 2], "target": 37, "solution": "(66 - 2) - (35 - 8)"}
+{"id": "test-00010", "numbers": [94, 17, 46, 18], "target": 47, "solution": "(94 + 17) - (46 + 18)"}
+{"id": "test-00011", "numbers": [97, 95, 14], "target": 12, "solution": "14 - (97 - 95)"}
+{"id": "test-00012", "numbers": [69, 7, 46, 17], "target": 4, "solution": "(7 * 17) - (69 + 46)"}
+{"id": "test-00013", "numbers": [80, 3, 55], "target": 28, "solution": "(80 + 3) - 55"}
+{"id": "test-00014", "numbers": [3, 6, 53], "target": 62, "solution": "53 + (3 + 6)"}
+{"id": "test-00015", "numbers": [98, 42, 20, 29], "target": 22, "solution": "29 - ((98 + 42) / 20)"}
+{"id": "test-00016", "numbers": [49, 29, 2, 19], "target": 50, "solution": "(49 * 2) - (29 + 19)"}
+{"id": "test-00017", "numbers": [51, 17, 29], "target": 63, "solution": "29 + (51 - 17)"}
+{"id": "test-00018", "numbers": [60, 8, 70, 56], "target": 17, "solution": "(56 / 8) - (60 - 70)"}
+{"id": "test-00019", "numbers": [82, 75, 57, 42], "target": 51, "solution": "57 - (42 / (82 - 75))"}
+{"id": "test-00020", "numbers": [100, 36, 15, 91], "target": 99, "solution": "(15 * (100 - 91)) - 36"}
+{"id": "test-00021", "numbers": [100, 2, 40, 77], "target": 13, "solution": "(100 / 2) + (40 - 77)"}
+{"id": "test-00022", "numbers": [100, 40, 25], "target": 36, "solution": "40 - (100 / 25)"}
+{"id": "test-00023", "numbers": [52, 60, 15, 52], "target": 60, "solution": "60 - (15 * (52 - 52))"}
+{"id": "test-00024", "numbers": [51, 66, 29, 63], "target": 99, "solution": "(51 * 66) / (63 - 29)"}
+{"id": "test-00025", "numbers": [52, 68, 56], "target": 40, "solution": "56 + (52 - 68)"}
+{"id": "test-00026", "numbers": [5, 20, 99], "target": 74, "solution": "99 - (5 + 20)"}
+{"id": "test-00027", "numbers": [7, 15, 10], "target": 55, "solution": "(7 * 10) - 15"}
+{"id": "test-00028", "numbers": [76, 39, 41, 48], "target": 56, "solution": "(76 - 48) * (41 - 39)"}
+{"id": "test-00029", "numbers": [24, 15, 32, 33], "target": 87, "solution": "(15 * (32 - 24)) - 33"}
+{"id": "test-00030", "numbers": [6, 91, 90, 81], "target": 87, "solution": "(6 + 81) / (91 - 90)"}
+{"id": "test-00031", "numbers": [4, 68, 21], "target": 85, "solution": "21 - (4 - 68)"}
+{"id": "test-00032", "numbers": [2, 26, 94, 45], "target": 73, "solution": "(94 - 45) - (2 - 26)"}
+{"id": "test-00033", "numbers": [85, 100, 7], "target": 22, "solution": "7 - (85 - 100)"}
+{"id": "test-00034", "numbers": [8, 80, 12], "target": 4, "solution": "80 / (8 + 12)"}
+{"id": "test-00035", "numbers": [85, 17, 71], "target": 76, "solution": "71 + (85 / 17)"}
+{"id": "test-00036", "numbers": [20, 91, 32, 44], "target": 59, "solution": "(32 - 44) - (20 - 91)"}
+{"id": "test-00037", "numbers": [15, 15, 75, 12], "target": 3, "solution": "(15 * 12) / (75 - 15)"}
+{"id": "test-00038", "numbers": [88, 9, 70, 9], "target": 19, "solution": "(88 - 70) + (9 / 9)"}
+{"id": "test-00039", "numbers": [5, 66, 19], "target": 80, "solution": "19 - (5 - 66)"}
+{"id": "test-00040", "numbers": [32, 44, 28], "target": 40, "solution": "28 - (32 - 44)"}
+{"id": "test-00041", "numbers": [66, 64, 97], "target": 95, "solution": "97 - (66 - 64)"}
+{"id": "test-00042", "numbers": [30, 71, 62], "target": 39, "solution": "(30 + 71) - 62"}
+{"id": "test-00043", "numbers": [32, 26, 18], "target": 40, "solution": "(32 + 26) - 18"}
+{"id": "test-00044", "numbers": [42, 86, 8], "target": 16, "solution": "(42 + 86) / 8"}
+{"id": "test-00045", "numbers": [81, 28, 49, 48], "target": 3, "solution": "81 / (48 + (28 - 49))"}
+{"id": "test-00046", "numbers": [36, 25, 43, 20], "target": 12, "solution": "(43 - 20) - (36 - 25)"}
+{"id": "test-00047", "numbers": [92, 90, 44], "target": 2, "solution": "92 / (90 - 44)"}
+{"id": "test-00048", "numbers": [44, 19, 89], "target": 7, "solution": "(44 + 89) / 19"}
+{"id": "test-00049", "numbers": [3, 99, 83], "target": 13, "solution": "99 - (3 + 83)"}
+{"id": "test-00050", "numbers": [13, 69, 72, 76], "target": 78, "solution": "(13 + 69) + (72 - 76)"}
+{"id": "test-00051", "numbers": [34, 38, 20], "target": 24, "solution": "20 - (34 - 38)"}
+{"id": "test-00052", "numbers": [95, 20, 80], "target": 5, "solution": "80 - (95 - 20)"}
+{"id": "test-00053", "numbers": [28, 76, 19], "target": 32, "solution": "28 + (76 / 19)"}
+{"id": "test-00054", "numbers": [6, 61, 77], "target": 22, "solution": "77 + (6 - 61)"}
+{"id": "test-00055", "numbers": [42, 88, 41], "target": 88, "solution": "88 / (42 - 41)"}
+{"id": "test-00056", "numbers": [21, 58, 88, 62], "target": 1, "solution": "(88 / (62 - 58)) - 21"}
+{"id": "test-00057", "numbers": [2, 89, 78, 51], "target": 64, "solution": "(2 + 89) - (78 - 51)"}
+{"id": "test-00058", "numbers": [71, 6, 4, 42], "target": 53, "solution": "(71 - 42) + (6 * 4)"}
+{"id": "test-00059", "numbers": [77, 91, 2], "target": 28, "solution": "2 * (91 - 77)"}
+{"id": "test-00060", "numbers": [82, 27, 15], "target": 70, "solution": "15 + (82 - 27)"}
+{"id": "test-00061", "numbers": [1, 32, 50], "target": 17, "solution": "50 - (1 + 32)"}
+{"id": "test-00062", "numbers": [5, 18, 56], "target": 79, "solution": "56 + (5 + 18)"}
+{"id": "test-00063", "numbers": [22, 29, 29], "target": 36, "solution": "29 - (22 - 29)"}
+{"id": "test-00064", "numbers": [71, 83, 13, 18], "target": 17, "solution": "18 - (13 + (71 - 83))"}
+{"id": "test-00065", "numbers": [55, 20, 73], "target": 2, "solution": "(55 + 20) - 73"}
+{"id": "test-00066", "numbers": [100, 79, 59], "target": 5, "solution": "100 / (79 - 59)"}
+{"id": "test-00067", "numbers": [73, 90, 94, 1], "target": 76, "solution": "(73 - 90) + (94 - 1)"}
+{"id": "test-00068", "numbers": [18, 35, 67, 48], "target": 62, "solution": "(67 + 48) - (18 + 35)"}
+{"id": "test-00069", "numbers": [7, 16, 7], "target": 16, "solution": "7 - (7 - 16)"}
+{"id": "test-00070", "numbers": [31, 14, 60], "target": 15, "solution": "60 - (31 + 14)"}
+{"id": "test-00071", "numbers": [96, 89, 93], "target": 92, "solution": "(96 + 89) - 93"}
+{"id": "test-00072", "numbers": [24, 42, 72, 41], "target": 49, "solution": "(72 - 41) - (24 - 42)"}
+{"id": "test-00073", "numbers": [31, 10, 25, 35], "target": 17, "solution": "31 - (35 * (10 / 25))"}
+{"id": "test-00074", "numbers": [66, 15, 34, 90], "target": 5, "solution": "90 - (34 + (66 - 15))"}
+{"id": "test-00075", "numbers": [43, 66, 26], "target": 49, "solution": "26 - (43 - 66)"}
+{"id": "test-00076", "numbers": [7, 90, 20, 49], "target": 99, "solution": "(7 * 20) - (90 - 49)"}
+{"id": "test-00077", "numbers": [33, 86, 58], "target": 5, "solution": "58 + (33 - 86)"}
+{"id": "test-00078", "numbers": [77, 4, 58, 79], "target": 76, "solution": "(4 * 58) - (77 + 79)"}
+{"id": "test-00079", "numbers": [30, 57, 38], "target": 45, "solution": "(30 * 57) / 38"}
+{"id": "test-00080", "numbers": [41, 95, 60, 49], "target": 27, "solution": "(41 + 95) - (60 + 49)"}
+{"id": "test-00081", "numbers": [24, 4, 69], "target": 49, "solution": "69 - (24 - 4)"}
+{"id": "test-00082", "numbers": [41, 43, 83], "target": 1, "solution": "(41 + 43) - 83"}
+{"id": "test-00083", "numbers": [87, 10, 29], "target": 7, "solution": "10 - (87 / 29)"}
+{"id": "test-00084", "numbers": [74, 79, 19, 85], "target": 69, "solution": "(19 + (74 * 79)) / 85"}
+{"id": "test-00085", "numbers": [29, 59, 3], "target": 91, "solution": "3 + (29 + 59)"}
+{"id": "test-00086", "numbers": [53, 45, 57, 32], "target": 9, "solution": "(53 + 45) - (57 + 32)"}
+{"id": "test-00087", "numbers": [16, 18, 15, 5], "target": 33, "solution": "(16 - 5) * (18 - 15)"}
+{"id": "test-00088", "numbers": [16, 2, 82, 24], "target": 57, "solution": "24 - ((16 - 82) / 2)"}
+{"id": "test-00089", "numbers": [56, 76, 37], "target": 95, "solution": "(56 + 76) - 37"}
+{"id": "test-00090", "numbers": [12, 99, 56, 39], "target": 3, "solution": "12 / ((99 - 56) - 39)"}
+{"id": "test-00091", "numbers": [1, 14, 82, 48], "target": 7, "solution": "48 / (1 + (82 / 14))"}
+{"id": "test-00092", "numbers": [17, 69, 55, 6], "target": 10, "solution": "55 / (17 - (69 / 6))"}
+{"id": "test-00093", "numbers": [86, 74, 61, 57], "target": 48, "solution": "(86 - 74) * (61 - 57)"}
+{"id": "test-00094", "numbers": [38, 35, 20, 50], "target": 21, "solution": "(35 / 20) * (50 - 38)"}
+{"id": "test-00095", "numbers": [39, 73, 2, 83], "target": 24, "solution": "(73 * 2) - (39 + 83)"}
+{"id": "test-00096", "numbers": [85, 10, 82, 99], "target": 23, "solution": "(99 / (85 - 82)) - 10"}
+{"id": "test-00097", "numbers": [86, 53, 51, 29], "target": 72, "solution": "29 + (86 / (53 - 51))"}
+{"id": "test-00098", "numbers": [78, 47, 53], "target": 84, "solution": "53 + (78 - 47)"}
+{"id": "test-00099", "numbers": [96, 14, 33], "target": 77, "solution": "(96 + 14) - 33"}
+{"id": "test-00100", "numbers": [30, 53, 90], "target": 56, "solution": "53 + (90 / 30)"}
+{"id": "test-00101", "numbers": [96, 48, 10, 31], "target": 26, "solution": "31 - (10 / (96 / 48))"}
+{"id": "test-00102", "numbers": [16, 97, 17], "target": 97, "solution": "97 / (17 - 16)"}
+{"id": "test-00103", "numbers": [6, 47, 80, 19], "target": 13, "solution": "(47 + 80) - (6 * 19)"}
+{"id": "test-00104", "numbers": [25, 18, 59], "target": 16, "solution": "59 - (25 + 18)"}
+{"id": "test-00105", "numbers": [54, 45, 28, 6], "target": 13, "solution": "(28 - 6) - (54 - 45)"}
+{"id": "test-00106", "numbers": [40, 72, 7], "target": 25, "solution": "72 - (40 + 7)"}
+{"id": "test-00107", "numbers": [84, 81, 79], "target": 86, "solution": "(84 + 81) - 79"}
+{"id": "test-00108", "numbers": [30, 25, 18], "target": 13, "solution": "18 - (30 - 25)"}
+{"id": "test-00109", "numbers": [33, 7, 12], "target": 52, "solution": "12 + (33 + 7)"}
+{"id": "test-00110", "numbers": [81, 41, 40], "target": 80, "solution": "40 + (81 - 41)"}
+{"id": "test-00111", "numbers": [19, 83, 12, 14], "target": 66, "solution": "14 - (12 + (19 - 83))"}
+{"id": "test-00112", "numbers": [32, 88, 42], "target": 78, "solution": "(32 + 88) - 42"}
+{"id": "test-00113", "numbers": [40, 46, 51], "target": 8, "solution": "40 / (51 - 46)"}
+{"id": "test-00114", "numbers": [7, 54, 50, 58], "target": 54, "solution": "54 / (58 - (7 + 50))"}
+{"id": "test-00115", "numbers": [7, 98, 2, 8], "target": 98, "solution": "98 / ((7 + 2) - 8)"}
+{"id": "test-00116", "numbers": [86, 43, 2], "target": 41, "solution": "(86 - 43) - 2"}
+{"id": "test-00117", "numbers": [17, 4, 6, 91], "target": 84, "solution": "(6 + 91) - (17 - 4)"}
+{"id": "test-00118", "numbers": [76, 57, 80, 64], "target": 73, "solution": "57 - (64 / (76 - 80))"}
+{"id": "test-00119", "numbers": [16, 65, 73, 61], "target": 93, "solution": "(16 + 65) + (73 - 61)"}
+{"id": "test-00120", "numbers": [4, 90, 29, 80], "target": 10, "solution": "90 / (29 - (80 / 4))"}
+{"id": "test-00121", "numbers": [1, 78, 24, 32], "target": 71, "solution": "(1 + 78) + (24 - 32)"}
+{"id": "test-00122", "numbers": [99, 64, 8], "target": 27, "solution": "(99 - 64) - 8"}
+{"id": "test-00123", "numbers": [42, 78, 71], "target": 49, "solution": "(42 + 78) - 71"}
+{"id": "test-00124", "numbers": [59, 23, 41, 64], "target": 32, "solution": "(41 * 64) / (59 + 23)"}
+{"id": "test-00125", "numbers": [10, 4, 2, 13], "target": 60, "solution": "(10 - 2) + (4 * 13)"}
+{"id": "test-00126", "numbers": [81, 32, 5], "target": 79, "solution": "(32 * 5) - 81"}
+{"id": "test-00127", "numbers": [97, 55, 53], "target": 99, "solution": "(97 + 55) - 53"}
+{"id": "test-00128", "numbers": [12, 74, 70], "target": 12, "solution": "(74 + 70) / 12"}
+{"id": "test-00129", "numbers": [85, 85, 64, 93], "target": 64, "solution": "64 - (93 * (85 - 85))"}
+{"id": "test-00130", "numbers": [98, 27, 52, 23], "target": 42, "solution": "(98 - 27) - (52 - 23)"}
+{"id": "test-00131", "numbers": [46, 78, 49, 63], "target": 46, "solution": "63 - (49 + (46 - 78))"}
+{"id": "test-00132", "numbers": [12, 4, 81], "target": 89, "solution": "81 + (12 - 4)"}
+{"id": "test-00133", "numbers": [44, 64, 59, 14], "target": 93, "solution": "(59 + 14) - (44 - 64)"}
+{"id": "test-00134", "numbers": [100, 2, 29], "target": 73, "solution": "(100 + 2) - 29"}
+{"id": "test-00135", "numbers": [12, 94, 97, 7], "target": 22, "solution": "(12 - 94) + (97 + 7)"}
+{"id": "test-00136", "numbers": [98, 80, 26], "target": 8, "solution": "26 - (98 - 80)"}
+{"id": "test-00137", "numbers": [88, 88, 85], "target": 86, "solution": "85 + (88 / 88)"}
+{"id": "test-00138", "numbers": [32, 93, 31, 58], "target": 38, "solution": "((32 * 93) / 31) - 58"}
+{"id": "test-00139", "numbers": [18, 1, 31, 94], "target": 54, "solution": "(18 / 31) * (94 - 1)"}
+{"id": "test-00140", "numbers": [4, 25, 24], "target": 3, "solution": "24 + (4 - 25)"}
+{"id": "test-00141", "numbers": [4, 6, 38], "target": 40, "solution": "38 - (4 - 6)"}
+{"id": "test-00142", "numbers": [27, 14, 84], "target": 43, "solution": "84 - (27 + 14)"}
+{"id": "test-00143", "numbers": [23, 6, 50], "target": 33, "solution": "50 - (23 - 6)"}
+{"id": "test-00144", "numbers": [39, 28, 52, 90], "target": 27, "solution": "90 - (52 + (39 - 28))"}
+{"id": "test-00145", "numbers": [62, 55, 33], "target": 26, "solution": "33 - (62 - 55)"}
+{"id": "test-00146", "numbers": [67, 16, 63], "target": 64, "solution": "16 * (67 - 63)"}
+{"id": "test-00147", "numbers": [12, 95, 17], "target": 19, "solution": "95 / (17 - 12)"}
+{"id": "test-00148", "numbers": [6, 54, 68], "target": 59, "solution": "68 - (54 / 6)"}
+{"id": "test-00149", "numbers": [41, 32, 43], "target": 64, "solution": "32 * (43 - 41)"}
+{"id": "test-00150", "numbers": [4, 6, 24, 48], "target": 3, "solution": "48 / (24 * (4 / 6))"}
+{"id": "test-00151", "numbers": [13, 6, 50], "target": 31, "solution": "50 - (13 + 6)"}
+{"id": "test-00152", "numbers": [68, 17, 75, 3], "target": 58, "solution": "75 - ((68 - 17) / 3)"}
+{"id": "test-00153", "numbers": [33, 11, 37], "target": 15, "solution": "37 - (33 - 11)"}
+{"id": "test-00154", "numbers": [74, 24, 20], "target": 70, "solution": "20 + (74 - 24)"}
+{"id": "test-00155", "numbers": [66, 24, 19, 6], "target": 10, "solution": "((24 * 19) / 6) - 66"}
+{"id": "test-00156", "numbers": [60, 8, 18], "target": 86, "solution": "18 + (60 + 8)"}
+{"id": "test-00157", "numbers": [29, 84, 82, 8], "target": 86, "solution": "82 + (84 / (29 - 8))"}
+{"id": "test-00158", "numbers": [9, 60, 30], "target": 21, "solution": "60 - (9 + 30)"}
+{"id": "test-00159", "numbers": [96, 38, 11], "target": 47, "solution": "(96 - 38) - 11"}
+{"id": "test-00160", "numbers": [70, 37, 38], "target": 69, "solution": "(70 + 37) - 38"}
+{"id": "test-00161", "numbers": [5, 39, 11, 5], "target": 2, "solution": "(39 + 11) / (5 * 5)"}
+{"id": "test-00162", "numbers": [73, 42, 7, 54], "target": 54, "solution": "(73 + 42) - (7 + 54)"}
+{"id": "test-00163", "numbers": [10, 53, 26, 8], "target": 63, "solution": "((10 * 53) - 26) / 8"}
+{"id": "test-00164", "numbers": [50, 25, 5, 90], "target": 18, "solution": "(5 * 90) / (50 - 25)"}
+{"id": "test-00165", "numbers": [51, 13, 28, 28], "target": 65, "solution": "(51 + 13) + (28 / 28)"}
+{"id": "test-00166", "numbers": [48, 24, 47, 8], "target": 33, "solution": "(48 + 24) - (47 - 8)"}
+{"id": "test-00167", "numbers": [39, 44, 2, 79], "target": 48, "solution": "(39 - 79) + (44 * 2)"}
+{"id": "test-00168", "numbers": [57, 34, 57, 25], "target": 25, "solution": "25 - (34 * (57 - 57))"}
+{"id": "test-00169", "numbers": [63, 68, 34, 24], "target": 73, "solution": "(63 + 68) - (34 + 24)"}
+{"id": "test-00170", "numbers": [92, 56, 4], "target": 78, "solution": "92 - (56 / 4)"}
+{"id": "test-00171", "numbers": [70, 82, 85], "target": 73, "solution": "85 + (70 - 82)"}
+{"id": "test-00172", "numbers": [27, 4, 46], "target": 23, "solution": "46 - (27 - 4)"}
+{"id": "test-00173", "numbers": [89, 79, 69, 33], "target": 35, "solution": "33 + ((89 + 69) / 79)"}
+{"id": "test-00174", "numbers": [27, 99, 2], "target": 74, "solution": "2 - (27 - 99)"}
+{"id": "test-00175", "numbers": [34, 68, 61], "target": 27, "solution": "61 + (34 - 68)"}
+{"id": "test-00176", "numbers": [9, 20, 10], "target": 39, "solution": "10 + (9 + 20)"}
+{"id": "test-00177", "numbers": [77, 42, 75], "target": 44, "solution": "(77 + 42) - 75"}
+{"id": "test-00178", "numbers": [13, 99, 57, 46], "target": 17, "solution": "(13 - 99) + (57 + 46)"}
+{"id": "test-00179", "numbers": [58, 35, 34, 97], "target": 86, "solution": "(58 - 35) - (34 - 97)"}
+{"id": "test-00180", "numbers": [43, 76, 37], "target": 82, "solution": "(43 + 76) - 37"}
+{"id": "test-00181", "numbers": [42, 67, 19], "target": 90, "solution": "(42 + 67) - 19"}
+{"id": "test-00182", "numbers": [13, 90, 3], "target": 9, "solution": "90 / (13 - 3)"}
+{"id": "test-00183", "numbers": [15, 49, 100], "target": 36, "solution": "100 - (15 + 49)"}
+{"id": "test-00184", "numbers": [70, 54, 90], "target": 34, "solution": "(70 + 54) - 90"}
+{"id": "test-00185", "numbers": [6, 59, 83, 40], "target": 98, "solution": "(6 * 40) - (59 + 83)"}
+{"id": "test-00186", "numbers": [10, 13, 14], "target": 17, "solution": "14 - (10 - 13)"}
+{"id": "test-00187", "numbers": [4, 70, 70, 3], "target": 11, "solution": "(4 * 3) - (70 / 70)"}
+{"id": "test-00188", "numbers": [75, 51, 32], "target": 8, "solution": "32 - (75 - 51)"}
+{"id": "test-00189", "numbers": [61, 12, 4, 74], "target": 100, "solution": "4 * (74 - (61 - 12))"}
+{"id": "test-00190", "numbers": [86, 8, 10, 30], "target": 58, "solution": "(86 - 8) + (10 - 30)"}
+{"id": "test-00191", "numbers": [60, 54, 99], "target": 93, "solution": "99 - (60 - 54)"}
+{"id": "test-00192", "numbers": [32, 50, 14], "target": 96, "solution": "14 + (32 + 50)"}
+{"id": "test-00193", "numbers": [70, 12, 30], "target": 88, "solution": "30 + (70 - 12)"}
+{"id": "test-00194", "numbers": [59, 17, 19, 24], "target": 6, "solution": "(19 * 24) / (59 + 17)"}
+{"id": "test-00195", "numbers": [46, 31, 11, 28], "target": 4, "solution": "(11 * 28) / (46 + 31)"}
+{"id": "test-00196", "numbers": [22, 24, 51, 49], "target": 53, "solution": "(51 * (24 - 22)) - 49"}
+{"id": "test-00197", "numbers": [11, 15, 3, 44], "target": 27, "solution": "15 + (44 / (11 / 3))"}
+{"id": "test-00198", "numbers": [86, 63, 24, 85], "target": 40, "solution": "(86 + 63) - (24 + 85)"}
+{"id": "test-00199", "numbers": [91, 10, 40], "target": 41, "solution": "(91 - 10) - 40"}
+{"id": "test-00200", "numbers": [18, 53, 18, 78], "target": 53, "solution": "53 - (78 * (18 - 18))"}
+{"id": "test-00201", "numbers": [23, 59, 54, 27], "target": 41, "solution": "(23 + 59) / (54 / 27)"}
+{"id": "test-00202", "numbers": [19, 50, 83], "target": 14, "solution": "83 - (19 + 50)"}
+{"id": "test-00203", "numbers": [70, 30, 35], "target": 65, "solution": "(70 + 30) - 35"}
+{"id": "test-00204", "numbers": [76, 48, 99, 21], "target": 3, "solution": "(48 + 21) / (99 - 76)"}
+{"id": "test-00205", "numbers": [94, 9, 74, 64], "target": 95, "solution": "(94 - 9) + (74 - 64)"}
+{"id": "test-00206", "numbers": [42, 76, 1, 2], "target": 7, "solution": "(42 * 2) - (76 + 1)"}
+{"id": "test-00207", "numbers": [44, 97, 25, 2], "target": 5, "solution": "(97 - 2) / (44 - 25)"}
+{"id": "test-00208", "numbers": [39, 10, 3, 33], "target": 50, "solution": "(3 * 33) - (39 + 10)"}
+{"id": "test-00209", "numbers": [41, 44, 72], "target": 13, "solution": "(41 + 44) - 72"}
+{"id": "test-00210", "numbers": [53, 39, 18], "target": 4, "solution": "18 - (53 - 39)"}
+{"id": "test-00211", "numbers": [33, 43, 84, 63], "target": 63, "solution": "(33 * 84) - (43 * 63)"}
+{"id": "test-00212", "numbers": [6, 68, 100, 71], "target": 45, "solution": "(6 + 68) - (100 - 71)"}
+{"id": "test-00213", "numbers": [15, 12, 29, 25], "target": 48, "solution": "(15 * (29 - 25)) - 12"}
+{"id": "test-00214", "numbers": [24, 63, 40], "target": 1, "solution": "40 + (24 - 63)"}
+{"id": "test-00215", "numbers": [65, 42, 2], "target": 88, "solution": "(65 * 2) - 42"}
+{"id": "test-00216", "numbers": [2, 19, 42], "target": 21, "solution": "42 - (2 + 19)"}
+{"id": "test-00217", "numbers": [4, 21, 49, 65], "target": 68, "solution": "(4 * 21) + (49 - 65)"}
+{"id": "test-00218", "numbers": [16, 99, 84], "target": 1, "solution": "84 + (16 - 99)"}
+{"id": "test-00219", "numbers": [91, 54, 79, 5], "target": 61, "solution": "(91 + 54) - (79 + 5)"}
+{"id": "test-00220", "numbers": [86, 73, 43, 17], "target": 73, "solution": "(86 - 73) + (43 + 17)"}
+{"id": "test-00221", "numbers": [18, 77, 82], "target": 23, "solution": "82 + (18 - 77)"}
+{"id": "test-00222", "numbers": [23, 92, 60, 8], "target": 8, "solution": "(60 + (92 / 23)) / 8"}
+{"id": "test-00223", "numbers": [93, 97, 75], "target": 71, "solution": "75 + (93 - 97)"}
+{"id": "test-00224", "numbers": [29, 61, 32], "target": 58, "solution": "(29 + 61) - 32"}
+{"id": "test-00225", "numbers": [5, 26, 52], "target": 83, "solution": "52 + (5 + 26)"}
+{"id": "test-00226", "numbers": [2, 8, 62, 47], "target": 86, "solution": "(8 + 47) + (62 / 2)"}
+{"id": "test-00227", "numbers": [29, 88, 36], "target": 95, "solution": "36 - (29 - 88)"}
+{"id": "test-00228", "numbers": [39, 46, 38], "target": 47, "solution": "(39 + 46) - 38"}
+{"id": "test-00229", "numbers": [61, 20, 31], "target": 72, "solution": "31 + (61 - 20)"}
+{"id": "test-00230", "numbers": [75, 69, 21, 9], "target": 33, "solution": "(9 * (75 - 69)) - 21"}
+{"id": "test-00231", "numbers": [30, 3, 7, 82], "target": 13, "solution": "82 - (3 * (30 - 7))"}
+{"id": "test-00232", "numbers": [79, 27, 72, 19], "target": 56, "solution": "(79 - 72) * (27 - 19)"}
+{"id": "test-00233", "numbers": [45, 32, 15], "target": 62, "solution": "(45 + 32) - 15"}
+{"id": "test-00234", "numbers": [21, 59, 74], "target": 6, "solution": "(21 + 59) - 74"}
+{"id": "test-00235", "numbers": [80, 6, 92], "target": 2, "solution": "(92 - 80) / 6"}
+{"id": "test-00236", "numbers": [4, 3, 19, 17], "target": 86, "solution": "17 + (3 * (4 + 19))"}
+{"id": "test-00237", "numbers": [54, 83, 33, 57], "target": 61, "solution": "(54 - 83) + (33 + 57)"}
+{"id": "test-00238", "numbers": [96, 2, 4, 90], "target": 80, "solution": "(2 * 90) - (96 + 4)"}
+{"id": "test-00239", "numbers": [81, 88, 96, 3], "target": 72, "solution": "(81 * 88) / (96 + 3)"}
+{"id": "test-00240", "numbers": [84, 3, 21], "target": 1, "solution": "(84 / 21) - 3"}
+{"id": "test-00241", "numbers": [12, 17, 16, 20], "target": 25, "solution": "(12 + 17) + (16 - 20)"}
+{"id": "test-00242", "numbers": [92, 87, 60, 55], "target": 1, "solution": "(92 - 87) / (60 - 55)"}
+{"id": "test-00243", "numbers": [19, 31, 62], "target": 12, "solution": "62 - (19 + 31)"}
+{"id": "test-00244", "numbers": [10, 26, 40, 60], "target": 4, "solution": "(10 - 26) - (40 - 60)"}
+{"id": "test-00245", "numbers": [76, 84, 11, 44], "target": 40, "solution": "(76 + 84) * (11 / 44)"}
+{"id": "test-00246", "numbers": [56, 57, 4], "target": 71, "solution": "57 + (56 / 4)"}
+{"id": "test-00247", "numbers": [30, 8, 64, 5], "target": 50, "solution": "64 - (8 + (30 / 5))"}
+{"id": "test-00248", "numbers": [30, 24, 18, 21], "target": 63, "solution": "(18 * 21) / (30 - 24)"}
+{"id": "test-00249", "numbers": [12, 31, 41], "target": 22, "solution": "41 + (12 - 31)"}
+{"id": "test-00250", "numbers": [36, 37, 49, 89], "target": 33, "solution": "(36 + 37) + (49 - 89)"}
+{"id": "test-00251", "numbers": [10, 5, 71], "target": 56, "solution": "71 - (10 + 5)"}
+{"id": "test-00252", "numbers": [2, 23, 32, 96], "target": 52, "solution": "2 * (23 + (96 / 32))"}
+{"id": "test-00253", "numbers": [36, 86, 80, 72], "target": 48, "solution": "36 + (72 / (86 - 80))"}
+{"id": "test-00254", "numbers": [57, 70, 4, 16], "target": 68, "solution": "16 - (4 * (57 - 70))"}
+{"id": "test-00255", "numbers": [26, 67, 3, 62], "target": 51, "solution": "(67 + 62) - (26 * 3)"}
+{"id": "test-00256", "numbers": [40, 55, 25], "target": 2, "solution": "(55 + 25) / 40"}
+{"id": "test-00257", "numbers": [8, 20, 72], "target": 60, "solution": "72 + (8 - 20)"}
+{"id": "test-00258", "numbers": [65, 87, 97], "target": 75, "solution": "97 + (65 - 87)"}
+{"id": "test-00259", "numbers": [2, 71, 31], "target": 42, "solution": "(2 + 71) - 31"}
+{"id": "test-00260", "numbers": [50, 18, 2], "target": 30, "solution": "(50 - 18) - 2"}
+{"id": "test-00261", "numbers": [40, 47, 15, 48], "target": 40, "solution": "48 - (15 + (40 - 47))"}
+{"id": "test-00262", "numbers": [77, 47, 45, 15], "target": 43, "solution": "45 - ((77 - 47) / 15)"}
+{"id": "test-00263", "numbers": [33, 13, 36, 7], "target": 22, "solution": "(13 * 7) - (33 + 36)"}
+{"id": "test-00264", "numbers": [86, 78, 30, 32], "target": 54, "solution": "(30 + 32) - (86 - 78)"}
+{"id": "test-00265", "numbers": [38, 77, 77], "target": 37, "solution": "38 - (77 / 77)"}
+{"id": "test-00266", "numbers": [45, 44, 100, 84], "target": 16, "solution": "(45 - 44) * (100 - 84)"}
+{"id": "test-00267", "numbers": [55, 100, 91, 85], "target": 21, "solution": "(91 + 85) - (55 + 100)"}
+{"id": "test-00268", "numbers": [32, 32, 69], "target": 5, "solution": "69 - (32 + 32)"}
+{"id": "test-00269", "numbers": [15, 61, 67], "target": 90, "solution": "15 * (67 - 61)"}
+{"id": "test-00270", "numbers": [14, 21, 49], "target": 3, "solution": "(14 + 49) / 21"}
+{"id": "test-00271", "numbers": [9, 35, 71], "target": 45, "solution": "71 + (9 - 35)"}
+{"id": "test-00272", "numbers": [72, 8, 3], "target": 48, "solution": "72 - (8 * 3)"}
+{"id": "test-00273", "numbers": [64, 37, 45, 37], "target": 93, "solution": "(64 + 37) - (45 - 37)"}
+{"id": "test-00274", "numbers": [88, 88, 81], "target": 95, "solution": "(88 + 88) - 81"}
+{"id": "test-00275", "numbers": [43, 60, 27, 65], "target": 75, "solution": "(43 - 60) + (27 + 65)"}
+{"id": "test-00276", "numbers": [11, 28, 16, 91], "target": 95, "solution": "91 + ((28 + 16) / 11)"}
+{"id": "test-00277", "numbers": [80, 56, 35], "target": 59, "solution": "35 + (80 - 56)"}
+{"id": "test-00278", "numbers": [39, 33, 68, 87], "target": 91, "solution": "(39 + 33) - (68 - 87)"}
+{"id": "test-00279", "numbers": [34, 92, 29, 91], "target": 93, "solution": "91 - ((34 - 92) / 29)"}
+{"id": "test-00280", "numbers": [8, 88, 9, 38], "target": 61, "solution": "(9 / (8 / 88)) - 38"}
+{"id": "test-00281", "numbers": [3, 61, 20], "target": 84, "solution": "20 + (3 + 61)"}
+{"id": "test-00282", "numbers": [75, 19, 7], "target": 49, "solution": "(75 - 19) - 7"}
+{"id": "test-00283", "numbers": [33, 4, 4, 93], "target": 61, "solution": "(4 / 4) - (33 - 93)"}
+{"id": "test-00284", "numbers": [100, 98, 96, 83], "target": 19, "solution": "(100 + 98) - (96 + 83)"}
+{"id": "test-00285", "numbers": [36, 68, 35], "target": 68, "solution": "68 / (36 - 35)"}
+{"id": "test-00286", "numbers": [1, 55, 2], "target": 27, "solution": "(55 - 1) / 2"}
+{"id": "test-00287", "numbers": [42, 43, 63, 95], "target": 32, "solution": "(42 - 43) * (63 - 95)"}
+{"id": "test-00288", "numbers": [75, 28, 35], "target": 68, "solution": "(75 + 28) - 35"}
+{"id": "test-00289", "numbers": [88, 87, 2, 80], "target": 37, "solution": "(88 / 2) - (87 - 80)"}
+{"id": "test-00290", "numbers": [74, 26, 9], "target": 91, "solution": "(74 + 26) - 9"}
+{"id": "test-00291", "numbers": [88, 67, 40, 5], "target": 14, "solution": "(40 - 5) - (88 - 67)"}
+{"id": "test-00292", "numbers": [85, 72, 19, 57], "target": 81, "solution": "(85 + 72) - (19 + 57)"}
+{"id": "test-00293", "numbers": [37, 28, 16], "target": 81, "solution": "16 + (37 + 28)"}
+{"id": "test-00294", "numbers": [45, 19, 1, 95], "target": 7, "solution": "(45 + 95) / (19 + 1)"}
+{"id": "test-00295", "numbers": [87, 47, 3], "target": 54, "solution": "(47 * 3) - 87"}
+{"id": "test-00296", "numbers": [59, 30, 50, 19], "target": 99, "solution": "(59 - 50) * (30 - 19)"}
+{"id": "test-00297", "numbers": [38, 66, 5], "target": 99, "solution": "(38 + 66) - 5"}
+{"id": "test-00298", "numbers": [32, 13, 5], "target": 24, "solution": "5 + (32 - 13)"}
+{"id": "test-00299", "numbers": [99, 5, 26, 82], "target": 57, "solution": "82 - ((99 + 26) / 5)"}
+{"id": "test-00300", "numbers": [31, 8, 98, 22], "target": 37, "solution": "(98 - 22) - (31 + 8)"}
+{"id": "test-00301", "numbers": [25, 20, 50, 21], "target": 76, "solution": "(25 - 20) + (50 + 21)"}
+{"id": "test-00302", "numbers": [76, 92, 39, 20], "target": 16, "solution": "(92 * 20) / (76 + 39)"}
+{"id": "test-00303", "numbers": [34, 46, 53, 34], "target": 46, "solution": "46 - (53 * (34 - 34))"}
+{"id": "test-00304", "numbers": [15, 28, 97], "target": 4, "solution": "(15 + 97) / 28"}
+{"id": "test-00305", "numbers": [23, 60, 8], "target": 45, "solution": "8 - (23 - 60)"}
+{"id": "test-00306", "numbers": [37, 100, 2, 58], "target": 58, "solution": "100 + (2 * (37 - 58))"}
+{"id": "test-00307", "numbers": [94, 5, 9], "target": 98, "solution": "9 + (94 - 5)"}
+{"id": "test-00308", "numbers": [32, 40, 60], "target": 48, "solution": "60 * (32 / 40)"}
+{"id": "test-00309", "numbers": [14, 67, 41], "target": 12, "solution": "67 - (14 + 41)"}
+{"id": "test-00310", "numbers": [20, 10, 12], "target": 18, "solution": "(20 + 10) - 12"}
+{"id": "test-00311", "numbers": [36, 50, 77, 18], "target": 2, "solution": "18 / ((36 + 50) - 77)"}
+{"id": "test-00312", "numbers": [82, 81, 72], "target": 91, "solution": "(82 + 81) - 72"}
+{"id": "test-00313", "numbers": [24, 29, 9], "target": 62, "solution": "9 + (24 + 29)"}
+{"id": "test-00314", "numbers": [27, 38, 31], "target": 96, "solution": "31 + (27 + 38)"}
+{"id": "test-00315", "numbers": [33, 38, 55, 30], "target": 20, "solution": "(33 - 38) + (55 - 30)"}
+{"id": "test-00316", "numbers": [79, 42, 10, 64], "target": 17, "solution": "64 - (10 + (79 - 42))"}
+{"id": "test-00317", "numbers": [20, 74, 47], "target": 7, "solution": "74 - (20 + 47)"}
+{"id": "test-00318", "numbers": [75, 16, 88, 43], "target": 86, "solution": "88 - ((75 - 43) / 16)"}
+{"id": "test-00319", "numbers": [11, 80, 87, 58], "target": 98, "solution": "(87 - 58) - (11 - 80)"}
+{"id": "test-00320", "numbers": [63, 63, 38, 62], "target": 23, "solution": "62 - (38 + (63 / 63))"}
+{"id": "test-00321", "numbers": [67, 81, 44, 37], "target": 48, "solution": "44 + ((67 + 81) / 37)"}
+{"id": "test-00322", "numbers": [39, 2, 19, 51], "target": 52, "solution": "(39 + 51) - (2 * 19)"}
+{"id": "test-00323", "numbers": [17, 29, 39, 72], "target": 33, "solution": "39 + (72 / (17 - 29))"}
+{"id": "test-00324", "numbers": [42, 88, 38], "target": 92, "solution": "(42 + 88) - 38"}
+{"id": "test-00325", "numbers": [50, 6, 14], "target": 6, "solution": "(50 - 14) / 6"}
+{"id": "test-00326", "numbers": [48, 2, 34], "target": 7, "solution": "(48 - 34) / 2"}
+{"id": "test-00327", "numbers": [2, 6, 96, 1], "target": 15, "solution": "(96 / 6) - (2 - 1)"}
+{"id": "test-00328", "numbers": [16, 21, 87], "target": 92, "solution": "87 - (16 - 21)"}
+{"id": "test-00329", "numbers": [13, 34, 97, 3], "target": 92, "solution": "(34 + 97) - (13 * 3)"}
+{"id": "test-00330", "numbers": [74, 10, 74], "target": 11, "solution": "10 + (74 / 74)"}
+{"id": "test-00331", "numbers": [28, 50, 42], "target": 75, "solution": "42 / (28 / 50)"}
+{"id": "test-00332", "numbers": [31, 99, 99, 72], "target": 72, "solution": "72 - (31 * (99 - 99))"}
+{"id": "test-00333", "numbers": [54, 58, 100, 2], "target": 25, "solution": "((58 + 100) / 2) - 54"}
+{"id": "test-00334", "numbers": [42, 6, 91, 33], "target": 46, "solution": "33 + (91 / (42 / 6))"}
+{"id": "test-00335", "numbers": [28, 39, 15], "target": 3, "solution": "39 / (28 - 15)"}
+{"id": "test-00336", "numbers": [38, 33, 27], "target": 3, "solution": "33 / (38 - 27)"}
+{"id": "test-00337", "numbers": [7, 14, 10, 1], "target": 9, "solution": "(10 + 1) - (14 / 7)"}
+{"id": "test-00338", "numbers": [9, 73, 16], "target": 71, "solution": "(9 * 16) - 73"}
+{"id": "test-00339", "numbers": [4, 5, 11, 26], "target": 29, "solution": "26 + ((4 + 11) / 5)"}
+{"id": "test-00340", "numbers": [66, 38, 6, 17], "target": 51, "solution": "(66 - 38) + (6 + 17)"}
+{"id": "test-00341", "numbers": [68, 18, 66, 33], "target": 53, "solution": "(68 + 18) - (66 - 33)"}
+{"id": "test-00342", "numbers": [41, 11, 10, 74], "target": 54, "solution": "(10 + 74) - (41 - 11)"}
+{"id": "test-00343", "numbers": [16, 96, 72, 19], "target": 27, "solution": "19 - (72 + (16 - 96))"}
+{"id": "test-00344", "numbers": [4, 62, 55, 45], "target": 73, "solution": "45 + (4 * (62 - 55))"}
+{"id": "test-00345", "numbers": [2, 47, 83], "target": 72, "solution": "2 * (83 - 47)"}
+{"id": "test-00346", "numbers": [28, 72, 41], "target": 85, "solution": "41 - (28 - 72)"}
+{"id": "test-00347", "numbers": [37, 84, 5], "target": 42, "solution": "84 - (37 + 5)"}
+{"id": "test-00348", "numbers": [50, 32, 33], "target": 49, "solution": "(50 + 32) - 33"}
+{"id": "test-00349", "numbers": [46, 43, 36], "target": 53, "solution": "(46 + 43) - 36"}
+{"id": "test-00350", "numbers": [46, 52, 69, 26], "target": 91, "solution": "52 + (26 / (46 / 69))"}
+{"id": "test-00351", "numbers": [90, 18, 2], "target": 99, "solution": "90 + (18 / 2)"}
+{"id": "test-00352", "numbers": [54, 56, 10, 86], "target": 4, "solution": "(56 * 10) / (54 + 86)"}
+{"id": "test-00353", "numbers": [56, 95, 7], "target": 32, "solution": "95 - (56 + 7)"}
+{"id": "test-00354", "numbers": [89, 71, 88, 16], "target": 99, "solution": "(89 - 71) * (88 / 16)"}
+{"id": "test-00355", "numbers": [54, 13, 61, 86], "target": 5, "solution": "(13 * (61 - 54)) - 86"}
+{"id": "test-00356", "numbers": [94, 42, 59], "target": 77, "solution": "(94 + 42) - 59"}
+{"id": "test-00357", "numbers": [58, 33, 25], "target": 50, "solution": "25 + (58 - 33)"}
+{"id": "test-00358", "numbers": [67, 92, 96], "target": 71, "solution": "96 + (67 - 92)"}
+{"id": "test-00359", "numbers": [38, 4, 34, 30], "target": 54, "solution": "38 + (4 * (34 - 30))"}
+{"id": "test-00360", "numbers": [27, 67, 15], "target": 25, "solution": "67 - (27 + 15)"}
+{"id": "test-00361", "numbers": [90, 30, 67], "target": 7, "solution": "67 - (90 - 30)"}
+{"id": "test-00362", "numbers": [17, 24, 98, 86], "target": 53, "solution": "(17 + 24) + (98 - 86)"}
+{"id": "test-00363", "numbers": [32, 50, 45], "target": 27, "solution": "45 + (32 - 50)"}
+{"id": "test-00364", "numbers": [18, 6, 39], "target": 69, "solution": "(18 * 6) - 39"}
+{"id": "test-00365", "numbers": [23, 35, 39], "target": 92, "solution": "23 * (39 - 35)"}
+{"id": "test-00366", "numbers": [9, 4, 26], "target": 10, "solution": "(9 * 4) - 26"}
+{"id": "test-00367", "numbers": [8, 69, 27], "target": 34, "solution": "69 - (8 + 27)"}
+{"id": "test-00368", "numbers": [81, 30, 69, 83], "target": 9, "solution": "69 + (30 * (81 - 83))"}
+{"id": "test-00369", "numbers": [21, 60, 97], "target": 58, "solution": "97 + (21 - 60)"}
+{"id": "test-00370", "numbers": [72, 5, 41], "target": 2, "solution": "72 / (41 - 5)"}
+{"id": "test-00371", "numbers": [67, 77, 2], "target": 8, "solution": "77 - (67 + 2)"}
+{"id": "test-00372", "numbers": [63, 18, 75, 56], "target": 91, "solution": "75 + (56 / (63 / 18))"}
+{"id": "test-00373", "numbers": [68, 41, 31, 24], "target": 2, "solution": "68 / (24 + (41 - 31))"}
+{"id": "test-00374", "numbers": [91, 36, 12], "target": 94, "solution": "91 + (36 / 12)"}
+{"id": "test-00375", "numbers": [4, 24, 64], "target": 36, "solution": "64 - (4 + 24)"}
+{"id": "test-00376", "numbers": [84, 97, 72, 71], "target": 11, "solution": "(72 + 71) / (97 - 84)"}
+{"id": "test-00377", "numbers": [8, 27, 5], "target": 67, "solution": "27 + (8 * 5)"}
+{"id": "test-00378", "numbers": [3, 42, 85, 75], "target": 46, "solution": "85 - ((42 + 75) / 3)"}
+{"id": "test-00379", "numbers": [41, 41, 75], "target": 7, "solution": "(41 + 41) - 75"}
+{"id": "test-00380", "numbers": [72, 67, 40], "target": 45, "solution": "40 + (72 - 67)"}
+{"id": "test-00381", "numbers": [85, 68, 100], "target": 53, "solution": "(85 + 68) - 100"}
+{"id": "test-00382", "numbers": [77, 59, 22, 38], "target": 42, "solution": "(22 + 38) - (77 - 59)"}
+{"id": "test-00383", "numbers": [97, 63, 2], "target": 80, "solution": "(97 + 63) / 2"}
+{"id": "test-00384", "numbers": [70, 82, 19, 88], "target": 45, "solution": "(70 + 82) - (19 + 88)"}
+{"id": "test-00385", "numbers": [82, 3, 27, 3], "target": 61, "solution": "(82 + 3) - (27 - 3)"}
+{"id": "test-00386", "numbers": [46, 67, 56], "target": 35, "solution": "56 + (46 - 67)"}
+{"id": "test-00387", "numbers": [16, 73, 84, 88], "target": 83, "solution": "(84 + 88) - (16 + 73)"}
+{"id": "test-00388", "numbers": [88, 50, 42], "target": 96, "solution": "(88 + 50) - 42"}
+{"id": "test-00389", "numbers": [100, 90, 52, 2], "target": 14, "solution": "90 - ((100 + 52) / 2)"}
+{"id": "test-00390", "numbers": [33, 67, 14, 35], "target": 40, "solution": "(33 + 67) * (14 / 35)"}
+{"id": "test-00391", "numbers": [82, 6, 28, 70], "target": 56, "solution": "(82 - 70) / (6 / 28)"}
+{"id": "test-00392", "numbers": [65, 93, 52], "target": 24, "solution": "52 + (65 - 93)"}
+{"id": "test-00393", "numbers": [65, 18, 9], "target": 56, "solution": "9 + (65 - 18)"}
+{"id": "test-00394", "numbers": [54, 2, 35], "target": 62, "solution": "35 + (54 / 2)"}
+{"id": "test-00395", "numbers": [37, 64, 1, 13], "target": 39, "solution": "13 - (1 + (37 - 64))"}
+{"id": "test-00396", "numbers": [81, 84, 2, 11], "target": 10, "solution": "(81 - 84) + (2 + 11)"}
+{"id": "test-00397", "numbers": [78, 56, 73, 64], "target": 40, "solution": "(78 - 73) * (64 - 56)"}
+{"id": "test-00398", "numbers": [74, 12, 55, 84], "target": 12, "solution": "84 / ((74 - 12) - 55)"}
+{"id": "test-00399", "numbers": [39, 75, 55, 11], "target": 15, "solution": "75 / (55 - (39 + 11))"}
+{"id": "test-00400", "numbers": [68, 40, 60, 69], "target": 19, "solution": "(68 - 40) + (60 - 69)"}
+{"id": "test-00401", "numbers": [84, 84, 59], "target": 58, "solution": "59 - (84 / 84)"}
+{"id": "test-00402", "numbers": [24, 74, 87], "target": 37, "solution": "87 + (24 - 74)"}
+{"id": "test-00403", "numbers": [12, 66, 25], "target": 53, "solution": "(12 + 66) - 25"}
+{"id": "test-00404", "numbers": [3, 16, 34], "target": 86, "solution": "(3 * 34) - 16"}
+{"id": "test-00405", "numbers": [80, 57, 73, 41], "target": 46, "solution": "41 - (80 / (57 - 73))"}
+{"id": "test-00406", "numbers": [7, 16, 8], "target": 31, "solution": "8 + (7 + 16)"}
+{"id": "test-00407", "numbers": [2, 32, 34], "target": 68, "solution": "34 + (2 + 32)"}
+{"id": "test-00408", "numbers": [52, 39, 100], "target": 75, "solution": "100 / (52 / 39)"}
+{"id": "test-00409", "numbers": [3, 51, 53], "target": 36, "solution": "53 - (51 / 3)"}
+{"id": "test-00410", "numbers": [44, 9, 32, 19], "target": 48, "solution": "(44 - 9) + (32 - 19)"}
+{"id": "test-00411", "numbers": [43, 46, 93, 78], "target": 74, "solution": "(43 + 46) - (93 - 78)"}
+{"id": "test-00412", "numbers": [67, 86, 96, 33], "target": 44, "solution": "(67 - 86) + (96 - 33)"}
+{"id": "test-00413", "numbers": [24, 7, 5, 92], "target": 81, "solution": "(24 * 7) + (5 - 92)"}
+{"id": "test-00414", "numbers": [63, 4, 93], "target": 39, "solution": "(63 + 93) / 4"}
+{"id": "test-00415", "numbers": [48, 11, 32], "target": 27, "solution": "(48 + 11) - 32"}
+{"id": "test-00416", "numbers": [36, 82, 2], "target": 23, "solution": "(82 - 36) / 2"}
+{"id": "test-00417", "numbers": [55, 41, 88], "target": 74, "solution": "88 - (55 - 41)"}
+{"id": "test-00418", "numbers": [17, 24, 21], "target": 28, "solution": "21 - (17 - 24)"}
+{"id": "test-00419", "numbers": [6, 23, 32, 18], "target": 54, "solution": "18 * (32 - (6 + 23))"}
+{"id": "test-00420", "numbers": [78, 20, 55, 51], "target": 54, "solution": "(78 - 20) - (55 - 51)"}
+{"id": "test-00421", "numbers": [58, 82, 9, 35], "target": 5, "solution": "9 - ((58 + 82) / 35)"}
+{"id": "test-00422", "numbers": [70, 90, 100], "target": 80, "solution": "100 + (70 - 90)"}
+{"id": "test-00423", "numbers": [46, 29, 12, 97], "target": 34, "solution": "(12 + 97) - (46 + 29)"}
+{"id": "test-00424", "numbers": [83, 75, 44], "target": 52, "solution": "44 + (83 - 75)"}
+{"id": "test-00425", "numbers": [79, 6, 18, 84], "target": 68, "solution": "79 + ((18 - 84) / 6)"}
+{"id": "test-00426", "numbers": [18, 24, 21], "target": 21, "solution": "(18 + 24) - 21"}
+{"id": "test-00427", "numbers": [34, 53, 47, 66], "target": 1, "solution": "(34 - 53) / (47 - 66)"}
+{"id": "test-00428", "numbers": [73, 84, 87], "target": 98, "solution": "87 - (73 - 84)"}
+{"id": "test-00429", "numbers": [3, 98, 5, 12], "target": 23, "solution": "98 - (5 * (3 + 12))"}
+{"id": "test-00430", "numbers": [7, 16, 18, 100], "target": 10, "solution": "(7 * 18) - (16 + 100)"}
+{"id": "test-00431", "numbers": [80, 41, 30], "target": 9, "solution": "(80 - 41) - 30"}
+{"id": "test-00432", "numbers": [30, 56, 4, 55], "target": 71, "solution": "(30 + 55) - (56 / 4)"}
+{"id": "test-00433", "numbers": [23, 30, 89, 4], "target": 40, "solution": "(89 + 4) - (23 + 30)"}
+{"id": "test-00434", "numbers": [15, 30, 52, 53], "target": 2, "solution": "(53 - 52) / (15 / 30)"}
+{"id": "test-00435", "numbers": [31, 33, 75], "target": 77, "solution": "75 - (31 - 33)"}
+{"id": "test-00436", "numbers": [2, 15, 61, 12], "target": 67, "solution": "61 + (2 * (15 - 12))"}
+{"id": "test-00437", "numbers": [49, 5, 78], "target": 24, "solution": "78 - (49 + 5)"}
+{"id": "test-00438", "numbers": [3, 62, 30, 73], "target": 35, "solution": "(73 + (62 - 30)) / 3"}
+{"id": "test-00439", "numbers": [83, 84, 63, 31], "target": 39, "solution": "(83 - 31) / (84 / 63)"}
+{"id": "test-00440", "numbers": [77, 77, 7, 21], "target": 15, "solution": "(77 / 77) - (7 - 21)"}
+{"id": "test-00441", "numbers": [18, 81, 41], "target": 22, "solution": "81 - (18 + 41)"}
+{"id": "test-00442", "numbers": [20, 81, 10], "target": 91, "solution": "(20 + 81) - 10"}
+{"id": "test-00443", "numbers": [55, 93, 85, 26], "target": 37, "solution": "(55 + 93) - (85 + 26)"}
+{"id": "test-00444", "numbers": [56, 28, 20, 20], "target": 44, "solution": "(56 + 28) - (20 + 20)"}
+{"id": "test-00445", "numbers": [27, 7, 42, 91], "target": 20, "solution": "27 + ((42 - 91) / 7)"}
+{"id": "test-00446", "numbers": [70, 100, 90], "target": 60, "solution": "90 + (70 - 100)"}
+{"id": "test-00447", "numbers": [28, 86, 25], "target": 89, "solution": "(28 + 86) - 25"}
+{"id": "test-00448", "numbers": [91, 54, 72], "target": 73, "solution": "(91 + 54) - 72"}
+{"id": "test-00449", "numbers": [27, 100, 53, 65], "target": 35, "solution": "(100 + (27 * 65)) / 53"}
+{"id": "test-00450", "numbers": [7, 42, 82, 26], "target": 30, "solution": "(7 * (42 - 26)) - 82"}
+{"id": "test-00451", "numbers": [64, 71, 87, 42], "target": 90, "solution": "(64 + 71) - (87 - 42)"}
+{"id": "test-00452", "numbers": [49, 1, 53], "target": 4, "solution": "53 - (49 / 1)"}
+{"id": "test-00453", "numbers": [95, 60, 76, 6], "target": 2, "solution": "(76 - 6) / (95 - 60)"}
+{"id": "test-00454", "numbers": [95, 16, 4], "target": 83, "solution": "4 + (95 - 16)"}
+{"id": "test-00455", "numbers": [29, 3, 35], "target": 76, "solution": "(3 * 35) - 29"}
+{"id": "test-00456", "numbers": [81, 34, 2], "target": 13, "solution": "81 - (34 * 2)"}
+{"id": "test-00457", "numbers": [25, 64, 28], "target": 61, "solution": "(25 + 64) - 28"}
+{"id": "test-00458", "numbers": [11, 21, 82], "target": 92, "solution": "82 - (11 - 21)"}
+{"id": "test-00459", "numbers": [88, 90, 11], "target": 13, "solution": "11 - (88 - 90)"}
+{"id": "test-00460", "numbers": [66, 59, 78, 88], "target": 45, "solution": "(88 / (66 / 78)) - 59"}
+{"id": "test-00461", "numbers": [9, 72, 18, 62], "target": 35, "solution": "(72 + (9 * 62)) / 18"}
+{"id": "test-00462", "numbers": [11, 63, 98], "target": 46, "solution": "98 + (11 - 63)"}
+{"id": "test-00463", "numbers": [83, 85, 1], "target": 3, "solution": "1 - (83 - 85)"}
+{"id": "test-00464", "numbers": [88, 73, 81], "target": 66, "solution": "81 - (88 - 73)"}
+{"id": "test-00465", "numbers": [21, 52, 65], "target": 34, "solution": "65 + (21 - 52)"}
+{"id": "test-00466", "numbers": [43, 61, 21, 20], "target": 42, "solution": "21 * (20 + (43 - 61))"}
+{"id": "test-00467", "numbers": [84, 83, 3, 2], "target": 2, "solution": "(84 - 83) + (3 - 2)"}
+{"id": "test-00468", "numbers": [42, 13, 31, 19], "target": 42, "solution": "42 / (19 + (13 - 31))"}
+{"id": "test-00469", "numbers": [1, 61, 91, 71], "target": 81, "solution": "(1 * 61) + (91 - 71)"}
+{"id": "test-00470", "numbers": [65, 54, 39, 30], "target": 2, "solution": "(65 - 54) - (39 - 30)"}
+{"id": "test-00471", "numbers": [7, 9, 92, 79], "target": 82, "solution": "92 + ((9 - 79) / 7)"}
+{"id": "test-00472", "numbers": [57, 81, 98], "target": 40, "solution": "(57 + 81) - 98"}
+{"id": "test-00473", "numbers": [97, 6, 92], "target": 11, "solution": "(97 + 6) - 92"}
+{"id": "test-00474", "numbers": [10, 15, 86, 14], "target": 47, "solution": "(86 - 14) - (10 + 15)"}
+{"id": "test-00475", "numbers": [83, 50, 8, 79], "target": 62, "solution": "(83 + 50) + (8 - 79)"}
+{"id": "test-00476", "numbers": [82, 32, 6, 77], "target": 21, "solution": "77 - (6 + (82 - 32))"}
+{"id": "test-00477", "numbers": [78, 77, 80, 29], "target": 46, "solution": "(78 + 77) - (80 + 29)"}
+{"id": "test-00478", "numbers": [82, 92, 35, 70], "target": 45, "solution": "70 - (35 + (82 - 92))"}
+{"id": "test-00479", "numbers": [17, 65, 3], "target": 4, "solution": "(65 + 3) / 17"}
+{"id": "test-00480", "numbers": [30, 71, 76, 10], "target": 35, "solution": "(30 + 71) - (76 - 10)"}
+{"id": "test-00481", "numbers": [42, 30, 28, 28], "target": 48, "solution": "28 + (28 / (42 / 30))"}
+{"id": "test-00482", "numbers": [9, 5, 15, 29], "target": 89, "solution": "29 + (15 * (9 - 5))"}
+{"id": "test-00483", "numbers": [54, 39, 63, 92], "target": 62, "solution": "(63 + 92) - (54 + 39)"}
+{"id": "test-00484", "numbers": [80, 80, 81, 15], "target": 81, "solution": "81 - (15 * (80 - 80))"}
+{"id": "test-00485", "numbers": [30, 30, 58, 18], "target": 18, "solution": "18 - (58 * (30 - 30))"}
+{"id": "test-00486", "numbers": [3, 4, 79, 87], "target": 62, "solution": "87 + ((4 - 79) / 3)"}
+{"id": "test-00487", "numbers": [40, 6, 36], "target": 10, "solution": "(40 + 6) - 36"}
+{"id": "test-00488", "numbers": [28, 80, 46, 44], "target": 51, "solution": "46 - (80 / (28 - 44))"}
+{"id": "test-00489", "numbers": [55, 22, 24, 80], "target": 72, "solution": "24 * (80 - (55 + 22))"}
+{"id": "test-00490", "numbers": [98, 52, 62], "target": 88, "solution": "(98 + 52) - 62"}
+{"id": "test-00491", "numbers": [93, 5, 14], "target": 74, "solution": "(93 - 5) - 14"}
+{"id": "test-00492", "numbers": [76, 75, 48], "target": 47, "solution": "48 - (76 - 75)"}
+{"id": "test-00493", "numbers": [10, 34, 34], "target": 10, "solution": "34 + (10 - 34)"}
+{"id": "test-00494", "numbers": [51, 69, 61], "target": 59, "solution": "(51 + 69) - 61"}
+{"id": "test-00495", "numbers": [38, 64, 48], "target": 54, "solution": "(38 + 64) - 48"}
+{"id": "test-00496", "numbers": [14, 38, 69, 13], "target": 30, "solution": "(69 + 13) - (14 + 38)"}
+{"id": "test-00497", "numbers": [25, 23, 19, 47], "target": 69, "solution": "23 * (47 - (25 + 19))"}
+{"id": "test-00498", "numbers": [64, 48, 74], "target": 38, "solution": "(64 + 48) - 74"}
+{"id": "test-00499", "numbers": [39, 41, 74], "target": 6, "solution": "(39 + 41) - 74"}
