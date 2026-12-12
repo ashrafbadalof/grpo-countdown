@@ -3,7 +3,7 @@ name = "countdown"
 version = "0.1.0"
 description = "GRPO vs SFT on Countdown arithmetic puzzles with a small LoRA model"
 readme = "README.md"
-requires-python = ">=3.11,<3.12"
+requires-python = ">=3.13,<3.14"
 # Pinned together: vllm 0.34.0 requires torch==2.14.0 and transformers<5.23,
 # and trl 1.19.0 supports vllm >=0.23,<0.35.
 dependencies = [
