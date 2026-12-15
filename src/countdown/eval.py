@@ -263,6 +263,25 @@ def evaluate(cfg: dict, config_path: Path, split: str, limit: int | None, data_d
     return metrics
 
 
+def rescore(run_dir: Path, split: str) -> dict:
+    """Re-grade saved completions with the current reward.py: no model, no GPU.
+
+    Used after a reward change, so base and trained runs are always scored the same way.
+    The original run's config and environment (GPU, versions) are kept.
+    """
+    samples_path = run_dir / f"samples_{split}.jsonl"
+    metrics_path = run_dir / f"metrics_{split}.json"
+    old = json.loads(metrics_path.read_text(encoding="utf-8"))
+    records = read_jsonl(samples_path)
+    for r in records:
+        r["greedy"] = score_completion(r["greedy"], r["numbers"], r["target"])
+        r["samples"] = [score_completion(s, r["numbers"], r["target"]) for s in r["samples"]]
+    samples_path.write_text("".join(json.dumps(r) + "\n" for r in records), encoding="utf-8")
+    metrics = {**old, **compute_metrics(records, old["config"]["pass_k"]), "rescored": True}
+    metrics_path.write_text(json.dumps(metrics, indent=2) + "\n", encoding="utf-8")
+    return metrics
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--config", type=Path, required=True)
@@ -271,11 +290,15 @@ def main() -> None:
     parser.add_argument("--data-dir", type=Path, default=Path("data"))
     parser.add_argument("--out-dir", type=Path, default=Path("results"))
     parser.add_argument("--final", action="store_true", help="required for --split test (Day 11 only)")
+    parser.add_argument("--rescore", action="store_true", help="re-grade saved samples, no generation")
     args = parser.parse_args()
 
     check_split_allowed(args.split, args.final)
     cfg = yaml.safe_load(args.config.read_text(encoding="utf-8"))
-    metrics = evaluate(cfg, args.config, args.split, args.limit, args.data_dir, args.out_dir)
+    if args.rescore:
+        metrics = rescore(args.out_dir / cfg["run_name"], args.split)
+    else:
+        metrics = evaluate(cfg, args.config, args.split, args.limit, args.data_dir, args.out_dir)
     summary = {k: v for k, v in metrics.items() if k not in ("config", "environment")}
     print(json.dumps(summary, indent=2))
 

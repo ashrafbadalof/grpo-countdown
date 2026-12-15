@@ -1,6 +1,9 @@
+import json
+from pathlib import Path
+
 import pytest
 
-from countdown.eval import check_split_allowed, compute_metrics
+from countdown.eval import check_split_allowed, compute_metrics, rescore
 
 
 def completion(correct: bool, formatted: bool = True, tokens: int = 10, truncated: bool = False) -> dict:
@@ -33,3 +36,18 @@ def test_test_split_needs_final_flag() -> None:
         check_split_allowed("test", final=False)
     check_split_allowed("test", final=True)
     check_split_allowed("val", final=False)
+
+
+def test_rescore_regrades_saved_text(tmp_path: Path) -> None:
+    text = "...</think>\n<answer>3 * (5 + 8) = 39</answer>"  # accepted since Day 4
+    stale = {"text": text, "tokens": 9, "truncated": False, "correct": False, "formatted": True}
+    row = {"id": "x", "numbers": [3, 5, 8], "target": 39, "greedy": stale, "samples": [stale], "seconds": 1.0}
+    (tmp_path / "samples_val.jsonl").write_text(json.dumps(row) + "\n", encoding="utf-8")
+    old = {"split": "val", "accuracy": 0.0, "config": {"pass_k": 1}, "environment": {"gpu": "Tesla T4"}}
+    (tmp_path / "metrics_val.json").write_text(json.dumps(old), encoding="utf-8")
+
+    m = rescore(tmp_path, "val")
+    assert m["accuracy"] == 1.0 and m["pass@1"] == 1.0
+    assert m["environment"] == {"gpu": "Tesla T4"} and m["rescored"] is True
+    saved = json.loads((tmp_path / "samples_val.jsonl").read_text(encoding="utf-8"))
+    assert saved["greedy"]["correct"] is True

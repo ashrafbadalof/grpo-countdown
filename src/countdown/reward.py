@@ -10,6 +10,8 @@ FORMAT_REWARD = 0.1
 MAX_ANSWER_LENGTH = 100
 
 ANSWER_RE = re.compile(r"<answer>(.*?)</answer>", re.DOTALL)
+# "50 + 25 + 7 - 3 = 79": an equation followed by one restated integer.
+TRAILING_EQUALS_RE = re.compile(r"(.+?)\s*=\s*([0-9]+)")
 # Checked before parsing: rejects floats, hex (0x10), underscores (1_0), names, "=", unicode.
 ALLOWED_CHARS_RE = re.compile(r"[0-9+\-*/() ]+")
 FORMAT_RE = re.compile(r"\s*<think>.*</think>\s*<answer>.*</answer>\s*", re.DOTALL)
@@ -68,11 +70,23 @@ def uses_exactly(used: list[int], given: list[int]) -> bool:
     return Counter(used) == Counter(given)
 
 
+def strip_restated_target(answer: str, target: int) -> str:
+    """Drop a trailing "= target"; anything else after "=" is left in and fails parsing.
+
+    Accepted because base models often restate the target (Day 4 samples), and it is
+    harmless: only the part before "=" is evaluated and checked.
+    """
+    match = TRAILING_EQUALS_RE.fullmatch(answer)
+    if match and int(match.group(2)) == target:
+        return match.group(1)
+    return answer
+
+
 def is_correct(completion: str, numbers: list[int], target: int) -> bool:
     answer = extract_answer(completion)
     if answer is None:
         return False
-    parsed = parse_equation(answer)
+    parsed = parse_equation(strip_restated_target(answer, target))
     if parsed is None:
         return False
     value, used = parsed

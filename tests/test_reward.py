@@ -114,7 +114,17 @@ NUMBERS, TARGET = [3, 7, 25, 50], 79
         ("<answer>(50 + 25) - (3 - 7)</answer>", True),  # no think: still correct
         ("<think>...</think><answer>50 + 25 + 4</answer>", False),  # right value, wrong numbers
         ("<think>...</think><answer>50 + 25 + 7 + 3</answer>", False),  # right numbers, wrong value
-        ("<think>...</think><answer>50 + 25 + 7 - 3 = 79</answer>", False),
+        # A trailing "= target" is accepted (decided on Day 4 from the base-model samples)...
+        ("<think>...</think><answer>50 + 25 + 7 - 3 = 79</answer>", True),
+        ("<think>...</think><answer>50 + 25 + 7 - 3=79</answer>", True),
+        # ...but only exactly that: the part before "=" must still be correct on its own.
+        ("<think>...</think><answer>50 + 25 + 7 - 3 = 80</answer>", False),  # wrong restated target
+        ("<think>...</think><answer>50 + 25 + 7 + 3 = 79</answer>", False),  # wrong equation
+        ("<think>...</think><answer>50 + 25 + 4 = 79</answer>", False),  # wrong numbers
+        ("<think>...</think><answer>79 = 50 + 25 + 7 - 3</answer>", False),  # target on the left
+        ("<think>...</think><answer>50 + 25 + 7 - 3 = 79 = 79</answer>", False),
+        ("<think>...</think><answer>50 + 25 + 7 - 3 = 76 + 3</answer>", False),
+        ("<think>...</think><answer>= 79</answer>", False),
         ("<think>the answer is 50 + 25 + 7 - 3</think>", False),  # no answer tag
         ("<answer>50 + 25 + 7 - 3</answer> <answer>1</answer>", False),  # last answer is judged
     ],
