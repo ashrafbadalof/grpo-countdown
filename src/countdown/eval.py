@@ -74,7 +74,8 @@ class VLLMGenerator:
     """vLLM: much faster generation, Linux only (Kaggle/Colab)."""
 
     def __init__(self, cfg: dict) -> None:
-        from vllm import LLM  # imported here: vLLM is not installed on Windows
+        # Imported here, not at the top: vLLM is Linux-only and not installed on Windows.
+        from vllm import LLM  # pyright: ignore[reportMissingImports]
 
         self.max_new_tokens = cfg["max_new_tokens"]
         self.llm = LLM(
@@ -88,8 +89,8 @@ class VLLMGenerator:
         )
 
     def generate(self, prompt_ids: list[list[int]], n: int, temperature: float) -> list[list[Completion]]:
-        from vllm import SamplingParams
-        from vllm.inputs import TokensPrompt
+        from vllm import SamplingParams  # pyright: ignore[reportMissingImports]
+        from vllm.inputs import TokensPrompt  # pyright: ignore[reportMissingImports]
 
         params = SamplingParams(
             n=n,
