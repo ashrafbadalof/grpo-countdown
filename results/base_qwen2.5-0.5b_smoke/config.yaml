@@ -1,0 +1,11 @@
+# Local smoke test (Windows, 4 GB GPU): plain transformers generation.
+run_name: base_qwen2.5-0.5b_smoke
+model_id: Qwen/Qwen2.5-0.5B-Instruct
+chat_template_kwargs: {}
+backend: hf
+dtype: float16
+max_new_tokens: 512
+batch_size: 4
+seed: 1234
+pass_k: 8
+sample_temperature: 1.0

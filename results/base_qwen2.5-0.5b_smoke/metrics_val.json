@@ -1,0 +1,41 @@
+{
+  "split": "val",
+  "limit": 8,
+  "num_problems": 8,
+  "accuracy": 0.0,
+  "accuracy_3": 0.0,
+  "accuracy_4": 0.0,
+  "format_rate": 0.0,
+  "mean_tokens": 15.875,
+  "truncation_rate": 0.0,
+  "seconds_per_problem": 1.4728196250000565,
+  "pass@8": 0.0,
+  "mixed_group_rate": 0.0,
+  "sample_accuracy": 0.0,
+  "sample_format_rate": 0.109375,
+  "sample_truncation_rate": 0.0,
+  "config": {
+    "run_name": "base_qwen2.5-0.5b_smoke",
+    "model_id": "Qwen/Qwen2.5-0.5B-Instruct",
+    "chat_template_kwargs": {},
+    "backend": "hf",
+    "dtype": "float16",
+    "max_new_tokens": 512,
+    "batch_size": 4,
+    "seed": 1234,
+    "pass_k": 8,
+    "sample_temperature": 1.0
+  },
+  "environment": {
+    "python": "3.13.12",
+    "packages": {
+      "torch": "2.14.0+cu126",
+      "transformers": "5.22.2",
+      "trl": "1.19.0",
+      "peft": "0.22.0",
+      "vllm": null
+    },
+    "git_commit": "5efca479fe818e3ca5c1051ad23ef1bc27824153",
+    "gpu": "NVIDIA GeForce RTX 3050 Laptop GPU"
+  }
+}
