@@ -9,6 +9,7 @@ from countdown.reward import (
     correctness_reward,
     extract_answer,
     format_reward,
+    has_valid_format,
     is_correct,
     parse_equation,
     uses_exactly,
@@ -142,20 +143,38 @@ def test_correctness_reward_chat_messages() -> None:
     assert rewards == [1.0, 0.0]
 
 
-# --- Step 6: format_reward ----------------------------------------------------
+# --- Step 6: format ------------------------------------------------------------
 
 
 @pytest.mark.parametrize(
+    "text, expected",
+    [
+        ("<think>reasoning</think>\n<answer>1 + 2</answer>", True),
+        ("  <think>\nline\nline\n</think>\n\n<answer>wrong but formatted</answer>\n", True),
+        ("<answer>1 + 2</answer>", False),  # no think
+        ("<think>a</think><answer>1</answer><answer>2</answer>", False),  # two answers
+        ("<think>a</think><think>b</think><answer>1</answer>", False),  # two thinks
+        ("<answer>1 + 2</answer><think>a</think>", False),  # wrong order
+        ("<think>a</think><answer>1 + 2</answer> and some chatter", False),  # text after answer
+        ("Sure! <think>a</think><answer>1 + 2</answer>", False),  # text before think
+    ],
+)
+def test_has_valid_format(text: str, expected: bool) -> None:
+    assert has_valid_format(text) is expected
+
+
+# The prompt ends with THINK_PREFILL, so completions start inside the think block.
+@pytest.mark.parametrize(
     "completion, expected",
     [
-        ("<think>reasoning</think>\n<answer>1 + 2</answer>", FORMAT_REWARD),
-        ("  <think>\nline\nline\n</think>\n\n<answer>wrong but formatted</answer>\n", FORMAT_REWARD),
-        ("<answer>1 + 2</answer>", 0.0),  # no think
-        ("<think>a</think><answer>1</answer><answer>2</answer>", 0.0),  # two answers
-        ("<think>a</think><think>b</think><answer>1</answer>", 0.0),  # two thinks
-        ("<answer>1 + 2</answer><think>a</think>", 0.0),  # wrong order
-        ("<think>a</think><answer>1 + 2</answer> and some chatter", 0.0),  # text after answer
-        ("Sure! <think>a</think><answer>1 + 2</answer>", 0.0),  # text before think
+        ("reasoning</think>\n<answer>1 + 2</answer>", FORMAT_REWARD),
+        ("line\nline\n</think>\n\n<answer>wrong but formatted</answer>\n", FORMAT_REWARD),
+        ("<answer>1 + 2</answer>", 0.0),  # never closed the think block
+        ("<think>again</think><answer>1 + 2</answer>", 0.0),  # second <think> after the prefill
+        ("a</think><answer>1</answer><answer>2</answer>", 0.0),  # two answers
+        ("a</think> b</think><answer>1</answer>", 0.0),  # think closed twice
+        ("<answer>1 + 2</answer></think>", 0.0),  # wrong order
+        ("a</think><answer>1 + 2</answer> and some chatter", 0.0),  # text after answer
     ],
 )
 def test_format_reward(completion: str, expected: float) -> None:

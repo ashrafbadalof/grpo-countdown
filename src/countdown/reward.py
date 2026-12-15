@@ -4,6 +4,8 @@ import re
 from collections import Counter
 from fractions import Fraction
 
+from countdown.prompts import THINK_PREFILL
+
 FORMAT_REWARD = 0.1
 MAX_ANSWER_LENGTH = 100
 
@@ -104,4 +106,8 @@ def correctness_reward(
 
 
 def format_reward(completions: list, **kwargs) -> list[float]:
-    return [FORMAT_REWARD if has_valid_format(completion_text(c)) else 0.0 for c in completions]
+    """The prompt ends with THINK_PREFILL, so the full reply is the prefill plus the completion."""
+    return [
+        FORMAT_REWARD if has_valid_format(THINK_PREFILL + completion_text(c)) else 0.0
+        for c in completions
+    ]
