@@ -1,0 +1,52 @@
+run_name: grpo_smoke
+model_id: Qwen/Qwen2.5-1.5B-Instruct
+chat_template_kwargs: {}
+seed: 1234
+train_limit: null               # null = all 10,000 training problems
+sample_every: 5                 # write all completions of step 1 and every 5th step to train_samples.jsonl
+hub_repo: grpo-countdown-smoke  # private HF repo for checkpoints (under the HF_TOKEN's account)
+
+lora:                           # passed to peft.LoraConfig
+  r: 16                         # adapter rank: enough capacity for one narrow task
+  lora_alpha: 32                # scale = alpha / r = 2, the common default
+  lora_dropout: 0.0             # dropout makes the old/new log-prob ratio noisy in RL
+  target_modules: all-linear    # attention and MLP layers
+  task_type: CAUSAL_LM
+
+grpo:                           # passed to trl.GRPOConfig as-is
+  max_steps: 50
+  learning_rate: 1.0e-5         # LoRA needs ~10x the full fine-tuning RL rate (~1e-6)
+  lr_scheduler_type: constant_with_warmup
+  warmup_steps: 5
+  # One step = 16 prompts x 8 answers = 128 completions, processed 8 at a time.
+  # With ~12.5% mixed groups that is ~2 groups per step that actually teach something.
+  num_generations: 8            # group size: the advantage compares these 8 answers
+  per_device_train_batch_size: 8   # completions per forward/backward pass (memory)
+  gradient_accumulation_steps: 16  # 8 x 16 = 128 completions per optimizer step
+  max_completion_length: 512    # same limit as the base eval
+  # Sampling: same as eval's pass@8 samples, so training and eval see the same model behaviour.
+  temperature: 1.0
+  top_p: 1.0
+  top_k: 0                      # 0 = off
+  repetition_penalty: 1.0       # Qwen2.5 ships 1.1; TRL passes this value explicitly
+  # Loss (these are TRL 1.19 defaults, written out so the run is self-describing).
+  beta: 0.0                     # no KL penalty, so no reference model in memory
+  loss_type: dapo               # token-level loss: long answers don't get a smaller per-token weight
+  scale_rewards: group          # advantage = (r - group mean) / group std
+  # T4 memory and precision.
+  fp16: true                    # T4 has no bf16
+  model_init_kwargs:
+    dtype: float16              # load the base weights in fp16 (LoRA weights stay fp32)
+  gradient_checkpointing: true  # recompute activations in the backward pass: less memory, ~30% slower
+  gradient_checkpointing_kwargs:
+    use_reentrant: false        # the variant that works with frozen base weights + LoRA
+  # Generation with vLLM inside the training process ("colocate"), sharing the GPU.
+  use_vllm: true
+  vllm_mode: colocate
+  vllm_gpu_memory_utilization: 0.3   # ~4.8 GB for vLLM's weight copy + KV cache; the rest is for training
+  vllm_max_model_length: 1024   # prompt (~120 tokens) + 512 new tokens
+  # Logging and checkpoints.
+  logging_steps: 1
+  save_steps: 25                # each save is pushed to the Hub (CLAUDE.md rule 8)
+  save_total_limit: 2           # local copies only; the Hub keeps the latest
+  report_to: none               # we write our own train_log.jsonl
