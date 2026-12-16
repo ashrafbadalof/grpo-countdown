@@ -2,6 +2,7 @@
 
 import argparse
 import json
+import re
 import shutil
 from pathlib import Path
 
@@ -129,23 +130,22 @@ def hub_repo_id(name: str | None) -> str | None:
     return name if "/" in name else f"{HfApi().whoami()['name']}/{name}"
 
 
-def download_checkpoint(repo_id: str, output_dir: Path) -> str | None:
-    """Fetch last-checkpoint/ and the log files from the Hub: a new Kaggle session starts empty.
+def latest_checkpoint_name(repo_files: list[str]) -> str | None:
+    """'checkpoint-50' from paths like 'checkpoint-50/adapter_model.safetensors'."""
+    steps = {int(m.group(1)) for f in repo_files if (m := re.match(r"checkpoint-(\d+)/", f))}
+    return f"checkpoint-{max(steps)}" if steps else None
 
-    The folder is renamed to checkpoint-<step>, the name get_last_checkpoint looks for.
-    The Hub upload skips checkpoint-* folders, so this old copy is never pushed back.
-    """
+
+def download_checkpoint(repo_id: str, output_dir: Path) -> str | None:
+    """Fetch the newest checkpoint-N/ and the log files from the Hub: a new Kaggle session starts empty."""
     try:
-        snapshot_download(repo_id, local_dir=output_dir, allow_patterns=["last-checkpoint/*", *LOG_FILES])
+        name = latest_checkpoint_name(HfApi().list_repo_files(repo_id))
     except RepositoryNotFoundError:
         return None
-    downloaded = output_dir / "last-checkpoint"
-    if not downloaded.is_dir():
+    if name is None:
         return None
-    step = json.loads((downloaded / "trainer_state.json").read_text(encoding="utf-8"))["global_step"]
-    checkpoint = output_dir / f"checkpoint-{step}"
-    downloaded.rename(checkpoint)
-    return str(checkpoint)
+    snapshot_download(repo_id, local_dir=output_dir, allow_patterns=[f"{name}/*", *LOG_FILES])
+    return str(output_dir / name)
 
 
 def find_checkpoint(output_dir: Path, repo_id: str | None) -> str:
@@ -214,7 +214,8 @@ def main() -> None:
         data_seed=cfg["seed"],
         push_to_hub=repo_id is not None,
         hub_model_id=repo_id,
-        hub_strategy="checkpoint",  # push the latest full checkpoint to last-checkpoint/ for resuming
+        # Push every checkpoint as checkpoint-N/: resume uses the newest, val eval compares several.
+        hub_strategy="all_checkpoints",
         hub_private_repo=True,
         **cfg["grpo"],
     )

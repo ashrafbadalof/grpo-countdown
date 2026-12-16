@@ -10,6 +10,7 @@ from countdown.train_grpo import (
     build_dataset,
     check_fresh_start,
     checkpoint_step,
+    latest_checkpoint_name,
     make_correctness_reward,
     trim_jsonl,
 )
@@ -63,6 +64,18 @@ def test_trim_jsonl_drops_steps_after_checkpoint(tmp_path: Path) -> None:
     trim_jsonl(path, 2)
     assert [r["step"] for r in read_jsonl(path)] == [1, 2]
     trim_jsonl(tmp_path / "missing.jsonl", 2)  # no file: nothing to do
+
+
+def test_latest_checkpoint_name() -> None:
+    files = [
+        "README.md",
+        "train_log.jsonl",
+        "checkpoint-25/adapter_model.safetensors",
+        "checkpoint-100/trainer_state.json",  # numeric, not alphabetical: 100 > 75
+        "checkpoint-75/trainer_state.json",
+    ]
+    assert latest_checkpoint_name(files) == "checkpoint-100"
+    assert latest_checkpoint_name(["README.md"]) is None
 
 
 def test_checkpoint_step() -> None:
