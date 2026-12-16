@@ -29,6 +29,7 @@ wandb/
 *.ckpt
 results/*/checkpoint-*/
 results/*/tb/
+results/*/trainer/
 
 # Editors / OS
 .vscode/
