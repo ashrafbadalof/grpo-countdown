@@ -1,0 +1,35 @@
+# Day 7 SFT baseline: same model, prompts, LoRA and training puzzles as grpo_main,
+# but the model copies the solver's solutions instead of learning by trial and error.
+run_name: sft_main
+model_id: Qwen/Qwen2.5-1.5B-Instruct
+chat_template_kwargs: {}
+seed: 1234
+train_limit: null               # all 10,000 training puzzles, each seen once
+hub_repo: sft-countdown-main    # private HF repo for checkpoints
+
+lora:                           # same as grpo_main
+  r: 16
+  lora_alpha: 32
+  lora_dropout: 0.0
+  target_modules: all-linear
+  task_type: CAUSAL_LM
+
+sft:                            # passed to trl.SFTConfig as-is
+  num_train_epochs: 1           # 10,000 puzzles / 16 per step = 625 steps
+  per_device_train_batch_size: 16
+  gradient_accumulation_steps: 1
+  learning_rate: 1.0e-4         # usual LoRA SFT rate; RL used 10x less because its updates are noisier
+  lr_scheduler_type: cosine
+  warmup_steps: 20
+  max_length: 512               # prompt (~120 tokens) + answer (~20) fits easily
+  completion_only_loss: true    # learn only the answer, not to repeat the prompt
+  fp16: true                    # T4 has no bf16
+  model_init_kwargs:
+    dtype: float16
+  gradient_checkpointing: true
+  gradient_checkpointing_kwargs:
+    use_reentrant: false
+  logging_steps: 10
+  save_steps: 125               # 5 checkpoints, each pushed to the Hub
+  save_total_limit: 2
+  report_to: none

@@ -1,0 +1,12 @@
+{
+  "python": "3.13.16",
+  "packages": {
+    "torch": "2.14.0",
+    "transformers": "5.22.2",
+    "trl": "1.19.0",
+    "peft": "0.22.0",
+    "vllm": "0.34.0"
+  },
+  "git_commit": "d91470d98b0834787cc2edd2e3b6bfcf196f5319",
+  "gpu": "Tesla T4"
+}
