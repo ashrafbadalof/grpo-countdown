@@ -1,0 +1,13 @@
+# Local check that adapter eval runs (HF backend). Train grpo_smoke_local.yaml first.
+run_name: grpo_smoke_local
+model_id: Qwen/Qwen2.5-0.5B-Instruct
+adapter_repo: results/grpo_smoke_local/trainer
+checkpoints: [2, 4]
+chat_template_kwargs: {}
+backend: hf
+dtype: float16
+max_new_tokens: 128
+batch_size: 4
+seed: 1234
+pass_k: 2
+sample_temperature: 1.0

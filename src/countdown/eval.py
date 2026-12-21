@@ -13,6 +13,7 @@ from statistics import mean
 
 import torch
 import yaml
+from huggingface_hub import HfApi, snapshot_download
 from transformers import AutoModelForCausalLM, AutoTokenizer, PreTrainedTokenizerBase
 
 from countdown.prompts import render_prompt
@@ -40,6 +41,13 @@ class HFGenerator:
         self.model.to(self.device).eval()
         eos = self.model.generation_config.eos_token_id
         self.eos_ids = set(eos if isinstance(eos, list) else [eos])
+
+    def set_adapter(self, path: str, name: str) -> None:
+        from peft import PeftModel
+
+        # unload() removes the previous adapter and gives back the untouched base model.
+        base = self.model.unload() if isinstance(self.model, PeftModel) else self.model
+        self.model = PeftModel.from_pretrained(base, path, adapter_name=name).eval()
 
     @torch.no_grad()
     def generate(self, prompt_ids: list[list[int]], n: int, temperature: float) -> list[list[Completion]]:
@@ -78,6 +86,11 @@ class VLLMGenerator:
         from vllm import LLM  # pyright: ignore[reportMissingImports]
 
         self.max_new_tokens = cfg["max_new_tokens"]
+        self.lora_request = None
+        self.lora_count = 0
+        # enable_lora: apply LoRA adapters at generation time, no merging needed.
+        # max_lora_rank: the largest adapter rank to reserve memory for (ours is r=16).
+        lora = {"enable_lora": True, "max_lora_rank": cfg["max_lora_rank"]} if cfg.get("adapter_repo") else {}
         self.llm = LLM(
             model=cfg["model_id"],
             dtype=cfg["dtype"],
@@ -86,7 +99,15 @@ class VLLMGenerator:
             max_model_len=cfg["max_model_len"],
             gpu_memory_utilization=cfg["gpu_memory_utilization"],
             language_model_only=cfg.get("language_model_only", False),
+            **lora,
         )
+
+    def set_adapter(self, path: str, name: str) -> None:
+        from vllm.lora.request import LoRARequest  # pyright: ignore[reportMissingImports]
+
+        # vLLM caches adapters by this integer id, so every adapter needs a new one.
+        self.lora_count += 1
+        self.lora_request = LoRARequest(name, self.lora_count, path)
 
     def generate(self, prompt_ids: list[list[int]], n: int, temperature: float) -> list[list[Completion]]:
         from vllm import SamplingParams  # pyright: ignore[reportMissingImports]
@@ -101,7 +122,9 @@ class VLLMGenerator:
             max_tokens=self.max_new_tokens,
         )
         # Token ids, not text: vLLM would otherwise add a second BOS for Llama.
-        outputs = self.llm.generate([TokensPrompt(prompt_token_ids=ids) for ids in prompt_ids], params)
+        outputs = self.llm.generate(
+            [TokensPrompt(prompt_token_ids=ids) for ids in prompt_ids], params, lora_request=self.lora_request
+        )
         return [
             [
                 {"text": o.text, "tokens": len(o.token_ids), "truncated": o.finish_reason == "length"}
@@ -117,6 +140,39 @@ def make_generator(cfg: dict, tokenizer: PreTrainedTokenizerBase) -> HFGenerator
     if cfg["backend"] == "vllm":
         return VLLMGenerator(cfg)
     raise ValueError(f"Unknown backend: {cfg['backend']}")
+
+
+def load_tokenizer(model_id: str) -> PreTrainedTokenizerBase:
+    tokenizer = AutoTokenizer.from_pretrained(model_id)
+    if tokenizer.pad_token is None:
+        tokenizer.pad_token = tokenizer.eos_token
+    return tokenizer
+
+
+# --- Trained checkpoints -------------------------------------------------------
+
+
+def hub_repo_id(name: str | None) -> str | None:
+    """A bare repo name goes under the account of the HF_TOKEN in the environment."""
+    if not name:
+        return None
+    return name if "/" in name else f"{HfApi().whoami()['name']}/{name}"
+
+
+def checkpoint_runs(cfg: dict) -> list[dict]:
+    """One run per checkpoint, written to results/<run_name>_step<N>/; without checkpoints, the base model."""
+    if not cfg.get("checkpoints"):
+        return [cfg]
+    return [{**cfg, "run_name": f"{cfg['run_name']}_step{step}", "checkpoint": step} for step in cfg["checkpoints"]]
+
+
+def adapter_path(adapter_repo: str, step: int) -> str:
+    """A checkpoint's LoRA adapter: from a local trainer dir, or only its adapter files from the Hub."""
+    name = f"checkpoint-{step}"
+    if Path(adapter_repo).is_dir():
+        return str(Path(adapter_repo) / name)
+    local = snapshot_download(hub_repo_id(adapter_repo), allow_patterns=[f"{name}/adapter_*"])
+    return str(Path(local) / name)
 
 
 # --- Scoring and metrics -------------------------------------------------------
@@ -199,7 +255,16 @@ def read_jsonl(path: Path) -> list[dict]:
     return [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines() if line]
 
 
-def evaluate(cfg: dict, config_path: Path, split: str, limit: int | None, data_dir: Path, out_dir: Path) -> dict:
+def evaluate(
+    cfg: dict,
+    config_path: Path,
+    split: str,
+    limit: int | None,
+    data_dir: Path,
+    out_dir: Path,
+    tokenizer: PreTrainedTokenizerBase,
+    generator: HFGenerator | VLLMGenerator,
+) -> dict:
     random.seed(cfg["seed"])
     torch.manual_seed(cfg["seed"])
     run_dir = out_dir / cfg["run_name"]
@@ -214,10 +279,6 @@ def evaluate(cfg: dict, config_path: Path, split: str, limit: int | None, data_d
     print(f"{split}: {len(problems)} problems, {len(done)} already done, {len(todo)} to go")
 
     if todo:
-        tokenizer = AutoTokenizer.from_pretrained(cfg["model_id"])
-        if tokenizer.pad_token is None:
-            tokenizer.pad_token = tokenizer.eos_token
-        generator = make_generator(cfg, tokenizer)
         pass_k = cfg["pass_k"]
         for start in range(0, len(todo), cfg["batch_size"]):
             batch = todo[start : start + cfg["batch_size"]]
@@ -295,12 +356,20 @@ def main() -> None:
 
     check_split_allowed(args.split, args.final)
     cfg = yaml.safe_load(args.config.read_text(encoding="utf-8"))
-    if args.rescore:
-        metrics = rescore(args.out_dir / cfg["run_name"], args.split)
-    else:
-        metrics = evaluate(cfg, args.config, args.split, args.limit, args.data_dir, args.out_dir)
-    summary = {k: v for k, v in metrics.items() if k not in ("config", "environment")}
-    print(json.dumps(summary, indent=2))
+    runs = checkpoint_runs(cfg)
+    if not args.rescore:
+        # Loaded once: every checkpoint reuses the same base model with a different adapter.
+        tokenizer = load_tokenizer(cfg["model_id"])
+        generator = make_generator(cfg, tokenizer)
+    for run in runs:
+        if args.rescore:
+            metrics = rescore(args.out_dir / run["run_name"], args.split)
+        else:
+            if "checkpoint" in run:
+                generator.set_adapter(adapter_path(cfg["adapter_repo"], run["checkpoint"]), run["run_name"])
+            metrics = evaluate(run, args.config, args.split, args.limit, args.data_dir, args.out_dir, tokenizer, generator)
+        summary = {k: v for k, v in metrics.items() if k not in ("config", "environment")}
+        print(run["run_name"], json.dumps(summary, indent=2))
 
 
 if __name__ == "__main__":

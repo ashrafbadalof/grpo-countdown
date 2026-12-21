@@ -15,7 +15,7 @@ from transformers import AutoTokenizer, PreTrainedTokenizerBase, TrainerCallback
 from transformers.trainer_utils import get_last_checkpoint
 from trl import GRPOConfig, GRPOTrainer
 
-from countdown.eval import environment, read_jsonl
+from countdown.eval import environment, hub_repo_id, read_jsonl
 from countdown.prompts import render_prompt
 from countdown.reward import completion_text, correctness_reward, format_reward
 
@@ -121,13 +121,6 @@ def copy_logs(output_dir: Path, run_dir: Path) -> None:
 
 
 # --- Checkpoints and resume ----------------------------------------------------
-
-
-def hub_repo_id(name: str | None) -> str | None:
-    """A bare repo name goes under the account of the HF_TOKEN in the environment."""
-    if not name:
-        return None
-    return name if "/" in name else f"{HfApi().whoami()['name']}/{name}"
 
 
 def latest_checkpoint_name(repo_files: list[str]) -> str | None:

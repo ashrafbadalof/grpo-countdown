@@ -3,7 +3,7 @@ from pathlib import Path
 
 import pytest
 
-from countdown.eval import check_split_allowed, compute_metrics, rescore
+from countdown.eval import adapter_path, check_split_allowed, checkpoint_runs, compute_metrics, rescore
 
 
 def completion(correct: bool, formatted: bool = True, tokens: int = 10, truncated: bool = False) -> dict:
@@ -51,3 +51,14 @@ def test_rescore_regrades_saved_text(tmp_path: Path) -> None:
     assert m["environment"] == {"gpu": "Tesla T4"} and m["rescored"] is True
     saved = json.loads((tmp_path / "samples_val.jsonl").read_text(encoding="utf-8"))
     assert saved["greedy"]["correct"] is True
+
+
+def test_checkpoint_runs() -> None:
+    base = {"run_name": "base_qwen2.5-1.5b"}
+    assert checkpoint_runs(base) == [base]
+    runs = checkpoint_runs({"run_name": "grpo_main", "checkpoints": [50, 100]})
+    assert [(r["run_name"], r["checkpoint"]) for r in runs] == [("grpo_main_step50", 50), ("grpo_main_step100", 100)]
+
+
+def test_adapter_path_from_local_dir(tmp_path: Path) -> None:
+    assert adapter_path(str(tmp_path), 25) == str(tmp_path / "checkpoint-25")
