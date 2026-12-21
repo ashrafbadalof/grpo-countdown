@@ -25,6 +25,7 @@ vllm = ["vllm==0.34.0; sys_platform == 'linux'"]
 dev = [
     "pytest==9.2.0",
     "ipykernel",
+    "matplotlib==3.11.2",
 ]
 
 [build-system]
