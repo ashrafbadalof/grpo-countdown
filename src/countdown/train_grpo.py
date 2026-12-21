@@ -169,8 +169,9 @@ def check_fresh_start(output_dir: Path) -> None:
 # --- Main ----------------------------------------------------------------------
 
 
-def main() -> None:
-    parser = argparse.ArgumentParser(description=__doc__)
+def start_run(description: str | None) -> tuple[argparse.Namespace, dict, Path, Path, str | None, str | None]:
+    """Shared by GRPO and SFT: read the config, prepare results/<run_name>/ and find the checkpoint to resume."""
+    parser = argparse.ArgumentParser(description=description)
     parser.add_argument("--config", type=Path, required=True)
     parser.add_argument("--data-dir", type=Path, default=Path("data"))
     parser.add_argument("--out-dir", type=Path, default=Path("results"))
@@ -195,38 +196,50 @@ def main() -> None:
     for folder in (run_dir, output_dir):
         shutil.copy(args.config, folder / "config.yaml")
         (folder / "environment.json").write_text(json.dumps(environment(), indent=2) + "\n", encoding="utf-8")
+    return args, cfg, run_dir, output_dir, repo_id, checkpoint
+
+
+def common_settings(cfg: dict, output_dir: Path, repo_id: str | None) -> dict:
+    """Trainer settings shared by GRPO and SFT; the rest comes from the config."""
+    return {
+        "output_dir": str(output_dir),
+        "seed": cfg["seed"],
+        "data_seed": cfg["seed"],
+        "push_to_hub": repo_id is not None,
+        "hub_model_id": repo_id,
+        # Push every checkpoint as checkpoint-N/: resume uses the newest, val eval compares several.
+        "hub_strategy": "all_checkpoints",
+        "hub_private_repo": True,
+    }
+
+
+def finish_run(trainer, output_dir: Path, run_dir: Path, repo_id: str | None) -> None:
+    trainer.save_model()
+    copy_logs(output_dir, run_dir)
+    if repo_id:
+        trainer.push_to_hub()
+
+
+def main() -> None:
+    args, cfg, run_dir, output_dir, repo_id, checkpoint = start_run(__doc__)
 
     tokenizer = AutoTokenizer.from_pretrained(cfg["model_id"])
     check_no_extra_bos(tokenizer)
     problems = read_jsonl(args.data_dir / "train.jsonl")[: cfg.get("train_limit")]
     dataset = build_dataset(problems, tokenizer, cfg.get("chat_template_kwargs"))
 
-    training_args = GRPOConfig(
-        output_dir=str(output_dir),
-        seed=cfg["seed"],
-        data_seed=cfg["seed"],
-        push_to_hub=repo_id is not None,
-        hub_model_id=repo_id,
-        # Push every checkpoint as checkpoint-N/: resume uses the newest, val eval compares several.
-        hub_strategy="all_checkpoints",
-        hub_private_repo=True,
-        **cfg["grpo"],
-    )
     writer = SampleWriter(output_dir / "train_samples.jsonl", cfg["sample_every"])
     trainer = GRPOTrainer(
         model=cfg["model_id"],
         reward_funcs=[make_correctness_reward(writer), format_reward],
-        args=training_args,
+        args=GRPOConfig(**common_settings(cfg, output_dir, repo_id), **cfg["grpo"]),
         train_dataset=dataset,
         processing_class=tokenizer,
         peft_config=LoraConfig(**cfg["lora"]),
         callbacks=[JsonlLogger(output_dir, run_dir)],
     )
     trainer.train(resume_from_checkpoint=checkpoint)
-    trainer.save_model()
-    copy_logs(output_dir, run_dir)
-    if repo_id:
-        trainer.push_to_hub()
+    finish_run(trainer, output_dir, run_dir, repo_id)
 
 
 if __name__ == "__main__":
