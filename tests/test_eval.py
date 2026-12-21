@@ -61,4 +61,8 @@ def test_checkpoint_runs() -> None:
 
 
 def test_adapter_path_from_local_dir(tmp_path: Path) -> None:
+    (tmp_path / "checkpoint-25").mkdir()
+    (tmp_path / "checkpoint-25" / "adapter_config.json").write_text("{}", encoding="utf-8")
     assert adapter_path(str(tmp_path), 25) == str(tmp_path / "checkpoint-25")
+    with pytest.raises(SystemExit):
+        adapter_path(str(tmp_path), 50)  # not there: fail clearly instead of inside vLLM

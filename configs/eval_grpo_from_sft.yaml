@@ -2,7 +2,7 @@
 run_name: grpo_from_sft        # results go to results/grpo_from_sft_step<N>/
 model_id: /kaggle/working/sft_merged   # the merged SFT model GRPO started from (run merge_adapter first)
 adapter_repo: grpo-countdown-from-sft
-checkpoints: [50, 100, 150, 200, 250, 300, 350, 400]
+checkpoints: [400]                # only 400: the other checkpoint uploads failed during training
 max_lora_rank: 16              # = lora.r in grpo_main.yaml
 chat_template_kwargs: {}
 backend: vllm

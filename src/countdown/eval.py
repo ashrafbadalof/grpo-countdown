@@ -170,9 +170,13 @@ def adapter_path(adapter_repo: str, step: int) -> str:
     """A checkpoint's LoRA adapter: from a local trainer dir, or only its adapter files from the Hub."""
     name = f"checkpoint-{step}"
     if Path(adapter_repo).is_dir():
-        return str(Path(adapter_repo) / name)
-    local = snapshot_download(hub_repo_id(adapter_repo), allow_patterns=[f"{name}/adapter_*"])
-    return str(Path(local) / name)
+        path = Path(adapter_repo) / name
+    else:
+        path = Path(snapshot_download(hub_repo_id(adapter_repo), allow_patterns=[f"{name}/adapter_*"])) / name
+    # Without this check a missing checkpoint only fails later, inside vLLM, with a confusing error.
+    if not (path / "adapter_config.json").exists():
+        raise SystemExit(f"{name} not found in {adapter_repo}: no adapter_config.json at {path}")
+    return str(path)
 
 
 # --- Scoring and metrics -------------------------------------------------------
