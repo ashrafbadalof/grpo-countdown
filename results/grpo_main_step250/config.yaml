@@ -1,0 +1,17 @@
+# Val eval of the grpo_main checkpoints. Same settings as base_qwen2.5-1.5b, plus the adapter lines.
+run_name: grpo_main            # results go to results/grpo_main_step<N>/
+model_id: Qwen/Qwen2.5-1.5B-Instruct
+adapter_repo: grpo-countdown-main   # private HF repo with checkpoint-N/ folders (or a local trainer dir)
+checkpoints: [50, 100, 150, 200, 250, 300, 350, 400]
+max_lora_rank: 16              # = lora.r in grpo_main.yaml
+chat_template_kwargs: {}
+backend: vllm
+dtype: float16                 # T4 has no bf16
+max_new_tokens: 512
+max_model_len: 1024            # prompt (~120 tokens) + 512 new tokens fits
+gpu_memory_utilization: 0.85   # share of the 16 GB vLLM may reserve
+language_model_only: false
+batch_size: 50                 # problems per chunk written to samples_<split>.jsonl
+seed: 1234
+pass_k: 8
+sample_temperature: 1.0
