@@ -11,6 +11,7 @@ from countdown.reward import (
     format_reward,
     has_valid_format,
     is_correct,
+    make_random_reward,
     parse_equation,
     uses_exactly,
 )
@@ -200,3 +201,15 @@ def test_reward_accepts_solver_solutions() -> None:
     for row in rows:
         completion = f"<think>...</think><answer>{row['solution']}</answer>"
         assert is_correct(completion, row["numbers"], row["target"]), row["id"]
+
+
+# --- Random-reward control (Day 9) ---------------------------------------------
+
+
+def test_random_reward() -> None:
+    """Only 0 or 1, about half of each, ignores the answer, and the same seed repeats."""
+    rewards = make_random_reward(seed=1)(["anything"] * 1000)
+    assert set(rewards) == {0.0, 1.0}
+    assert 400 < sum(rewards) < 600
+    assert make_random_reward(seed=1)(["other"] * 1000) == rewards
+    assert make_random_reward(seed=2)(["anything"] * 1000) != rewards

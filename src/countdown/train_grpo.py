@@ -17,7 +17,7 @@ from trl import GRPOConfig, GRPOTrainer
 
 from countdown.eval import environment, hub_repo_id, read_jsonl
 from countdown.prompts import render_prompt
-from countdown.reward import completion_text, correctness_reward, format_reward
+from countdown.reward import completion_text, correctness_reward, format_reward, make_random_reward
 
 # Written inside the trainer's output_dir, so every checkpoint push to the Hub carries them too.
 LOG_FILES = ("train_log.jsonl", "train_samples.jsonl")
@@ -229,9 +229,13 @@ def main() -> None:
     dataset = build_dataset(problems, tokenizer, cfg.get("chat_template_kwargs"))
 
     writer = SampleWriter(output_dir / "train_samples.jsonl", cfg["sample_every"])
+    reward_funcs = [make_correctness_reward(writer), format_reward]
+    if cfg.get("random_reward"):
+        # Day 9 control. The config sets correctness's weight to 0, so it's still logged but not trained on.
+        reward_funcs.append(make_random_reward(cfg["seed"]))
     trainer = GRPOTrainer(
         model=cfg["model_id"],
-        reward_funcs=[make_correctness_reward(writer), format_reward],
+        reward_funcs=reward_funcs,
         args=GRPOConfig(**common_settings(cfg, output_dir, repo_id), **cfg["grpo"]),
         train_dataset=dataset,
         processing_class=tokenizer,

@@ -1,5 +1,6 @@
 import ast
 import operator
+import random
 import re
 from collections import Counter
 from fractions import Fraction
@@ -125,3 +126,13 @@ def format_reward(completions: list, **kwargs) -> list[float]:
         FORMAT_REWARD if has_valid_format(THINK_PREFILL + completion_text(c)) else 0.0
         for c in completions
     ]
+
+
+def make_random_reward(seed: int):
+    """Day 9 control: a coin flip per answer, ignoring what it says."""
+    rng = random.Random(seed)
+
+    def random_reward(completions: list, **kwargs) -> list[float]:
+        return [float(rng.random() < 0.5) for _ in completions]
+
+    return random_reward
