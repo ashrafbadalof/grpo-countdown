@@ -1,0 +1,44 @@
+{
+  "split": "test",
+  "limit": null,
+  "num_problems": 500,
+  "accuracy": 0.032,
+  "accuracy_3": 0.052,
+  "accuracy_4": 0.012,
+  "format_rate": 0.978,
+  "mean_tokens": 50.278,
+  "truncation_rate": 0.002,
+  "seconds_per_problem": 0.47736513273999936,
+  "pass@8": 0.098,
+  "mixed_group_rate": 0.098,
+  "sample_accuracy": 0.0135,
+  "sample_format_rate": 0.7925,
+  "sample_truncation_rate": 0.0075,
+  "config": {
+    "run_name": "test_base",
+    "model_id": "Qwen/Qwen2.5-1.5B-Instruct",
+    "chat_template_kwargs": {},
+    "backend": "vllm",
+    "dtype": "float16",
+    "max_new_tokens": 512,
+    "max_model_len": 1024,
+    "gpu_memory_utilization": 0.85,
+    "language_model_only": false,
+    "batch_size": 50,
+    "seed": 1234,
+    "pass_k": 8,
+    "sample_temperature": 1.0
+  },
+  "environment": {
+    "python": "3.13.16",
+    "packages": {
+      "torch": "2.14.0",
+      "transformers": "5.22.2",
+      "trl": "1.19.0",
+      "peft": "0.22.0",
+      "vllm": "0.34.0"
+    },
+    "git_commit": "5fae0090102f1bfcc3eacc9a78973cc0279b8c34",
+    "gpu": "Tesla T4"
+  }
+}

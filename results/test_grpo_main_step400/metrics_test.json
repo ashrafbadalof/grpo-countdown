@@ -1,0 +1,50 @@
+{
+  "split": "test",
+  "limit": null,
+  "num_problems": 500,
+  "accuracy": 0.248,
+  "accuracy_3": 0.396,
+  "accuracy_4": 0.1,
+  "format_rate": 1.0,
+  "mean_tokens": 34.164,
+  "truncation_rate": 0.0,
+  "seconds_per_problem": 0.41805751024200255,
+  "pass@8": 0.35,
+  "mixed_group_rate": 0.23,
+  "sample_accuracy": 0.23725,
+  "sample_format_rate": 0.99975,
+  "sample_truncation_rate": 0.0,
+  "config": {
+    "run_name": "test_grpo_main_step400",
+    "model_id": "Qwen/Qwen2.5-1.5B-Instruct",
+    "adapter_repo": "grpo-countdown-main",
+    "checkpoints": [
+      400
+    ],
+    "max_lora_rank": 16,
+    "chat_template_kwargs": {},
+    "backend": "vllm",
+    "dtype": "float16",
+    "max_new_tokens": 512,
+    "max_model_len": 1024,
+    "gpu_memory_utilization": 0.85,
+    "language_model_only": false,
+    "batch_size": 50,
+    "seed": 1234,
+    "pass_k": 8,
+    "sample_temperature": 1.0,
+    "checkpoint": 400
+  },
+  "environment": {
+    "python": "3.13.16",
+    "packages": {
+      "torch": "2.14.0",
+      "transformers": "5.22.2",
+      "trl": "1.19.0",
+      "peft": "0.22.0",
+      "vllm": "0.34.0"
+    },
+    "git_commit": "5fae0090102f1bfcc3eacc9a78973cc0279b8c34",
+    "gpu": "Tesla T4"
+  }
+}
