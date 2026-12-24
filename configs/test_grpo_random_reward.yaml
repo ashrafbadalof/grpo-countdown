@@ -1,0 +1,17 @@
+# Final test run (Day 11). Same settings as eval_grpo_random_reward.yaml.
+run_name: test_grpo_random_reward   # results go to results/test_grpo_random_reward_step400/
+model_id: Qwen/Qwen2.5-1.5B-Instruct
+adapter_repo: grpo-countdown-random-reward
+checkpoints: [400]   # the last checkpoint, fixed before the test run
+max_lora_rank: 16
+chat_template_kwargs: {}
+backend: vllm
+dtype: float16
+max_new_tokens: 512
+max_model_len: 1024
+gpu_memory_utilization: 0.85
+language_model_only: false
+batch_size: 50
+seed: 1234
+pass_k: 8
+sample_temperature: 1.0
