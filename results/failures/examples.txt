@@ -1,0 +1,539 @@
+===== base_qwen2.5-1.5b =====
+
+[wrong_numbers] val-00115  numbers [87, 8, 64, 37]  target 6
+87 - 8 = 79
+79 - 64 = 15
+15 * 37 = 555
+</think>
+<answer>555</answer>
+
+[wrong_value] val-00031  numbers [98, 73, 95]  target 70
+numbers = [98, 73, 95]
+</think>
+<answer>(98 - 73) * 95</answer>
+
+[wrong_value] val-00001  numbers [13, 5, 46, 13]  target 5
+using the numbers [13, 5, 46, 13], create an equation that equals 5.
+</think>
+
+<answer>(13 - 5) * (46 / 13)</answer>
+
+[wrong_value] val-00024  numbers [45, 22, 9]  target 17
+using the numbers [45, 22, 9], create an equation that equals 17.
+</think>
+
+<answer>(45 - 22) / 9 = 17</answer>
+
+[wrong_value] val-00152  numbers [12, 70, 35, 2]  target 93
+using the numbers [12, 70, 35, 2], create an equation that equals 93.
+</think>
+
+<answer>(70 - 2) * 35 + 12</answer>
+
+[wrong_value] val-00009  numbers [3, 68, 19, 35]  target 37
+using the numbers [3, 68, 19, 35], create an equation that equals 37.
+</think>
+
+<answer>(68 - 19) * 35 / 3 = 37</answer>
+
+[wrong_value] val-00175  numbers [20, 82, 6, 42]  target 24
+using the numbers [20, 82, 6, 42], create an equation that equals 24.
+</think>
+
+<answer>(82 - 6) * 42 / 20 = 24</answer>
+
+[wrong_value] val-00181  numbers [85, 6, 6]  target 84
+using the numbers [85, 6, 6], create an equation that equals 84.
+</think>
+
+<answer>(85 - 6) / 6 = 84</answer>
+
+[wrong_value] val-00022  numbers [29, 57, 70, 15]  target 83
+using the numbers [29, 57, 70, 15], create an equation that equals 83.
+</think>
+
+<answer>(29 + 57) * 70 / 15</answer>
+
+[wrong_value] val-00027  numbers [19, 44, 36]  target 11
+using the numbers [19, 44, 36], create an equation that equals 11.
+</think>
+
+<answer>(19 - 44) / 36 = 11</answer>
+
+[wrong_value] val-00093  numbers [15, 80, 94, 50]  target 47
+using the numbers [15, 80, 94, 50], create an equation that equals 47.
+</think>
+
+<answer>(80 - 50) * 94 - 15 = 47</answer>
+
+[wrong_numbers] val-00062  numbers [10, 14, 62]  target 66
+using the numbers [10, 14, 62], create an equation that equals 66.
+</think>
+
+<answer>(10 + 14) * 62 / 100</answer>
+
+[wrong_value] val-00005  numbers [68, 49, 34]  target 53
+using the numbers [68, 49, 34], create an equation that equals 53.
+</think>
+
+<answer>(68 - 49) * 34 = 53</answer>
+
+[wrong_value] val-00008  numbers [22, 62, 21]  target 19
+using the numbers [22, 62, 21], create an equation that equals 19.
+</think>
+
+<answer>(22 - 62) / 21 = 19</answer>
+
+[wrong_value] val-00091  numbers [69, 41, 3, 32]  target 68
+using the numbers [69, 41, 3, 32], create an equation that equals 68.
+</think>
+
+<answer>(69 - 32) * 41 / 3</answer>
+
+===== grpo_main_step50 =====
+
+[wrong_value] val-00128  numbers [34, 49, 65]  target 50
+34 + 49 - 65 = 50
+</think>
+<answer>(34 + 49) - 65</answer>
+
+[wrong_value] val-00037  numbers [11, 47, 71, 87]  target 74
+using [11, 47, 71, 87];
+</think>
+<answer>(87 - 71) * 11 - 47</answer>
+
+[wrong_numbers] val-00001  numbers [13, 5, 46, 13]  target 5
+13 - 5 = 8
+8 + 46 = 54
+54 - 5 = 49
+49 - 5 = 44
+44 - 5 = 39
+39 - 5 = 34
+34 - 5 = 29
+29 - 5 = 24
+24 - 5 = 19
+19 - 5 = 14
+14 - 5 = 9
+9 - 5 = 4
+4 - 5 = -1
+</think>
+<answer>(13 - 5) * (46 - 13) - 5</answer>
+
+[wrong_value] val-00029  numbers [11, 20, 27]  target 3
+using [11, 20, 27];
+</think>
+<answer>(27 - 20) * 11</answer>
+
+[wrong_value] val-00168  numbers [56, 43, 94]  target 81
+56 - 43 + 94 = 81
+</think>
+<answer>56 - 43 + 94</answer>
+
+[wrong_value] val-00010  numbers [15, 65, 15, 1]  target 50
+15 * 1 + 65 - 15 = 50
+</think>
+<answer>15 * 1 + 65 - 15</answer>
+
+[wrong_value] val-00190  numbers [16, 53, 53, 10]  target 100
+16 * 53 - 53 - 10 = 100
+</think>
+<answer>16 * 53 - 53 - 10 = 100</answer>
+
+[wrong_value] val-00198  numbers [91, 10, 75]  target 26
+91 - 10 = 81
+81 - 75 = 16
+</think>
+<answer>91 - 10 - 75</answer>
+
+[wrong_value] val-00026  numbers [60, 59, 36]  target 36
+60 - 59 + 36
+</think>
+<answer>60 - 59 + 36</answer>
+
+[wrong_value] val-00031  numbers [98, 73, 95]  target 70
+98 - 73 = 25
+25 + 95 = 120
+</think>
+<answer>(98 - 73) + 95</answer>
+
+[wrong_value] val-00103  numbers [7, 80, 42, 56]  target 40
+7 * 80 - 42 - 56 = 40
+</think>
+<answer>7 * 80 - 42 - 56 = 40</answer>
+
+[used_target] val-00071  numbers [38, 15, 73]  target 50
+38 - 15 = 23
+23 + 73 = 96
+96 - 50 = 46
+</think>
+<answer>(38 - 15) + 73 - 50</answer>
+
+[wrong_value] val-00004  numbers [6, 3, 55, 82]  target 87
+6 * 55 + 82 - 3 = 87
+</think>
+<answer>6 * 55 + 82 - 3</answer>
+
+[wrong_value] val-00009  numbers [3, 68, 19, 35]  target 37
+3 + 68 - 19 - 35 = 37
+</think>
+<answer>3 + 68 - 19 - 35</answer>
+
+[wrong_value] val-00101  numbers [55, 69, 59]  target 73
+55 + 69 - 59
+</think>
+<answer>(55 + 69) - 59</answer>
+
+===== grpo_main_step200 =====
+
+[wrong_value] val-00143  numbers [94, 92, 42]  target 40
+94 - 92 + 42
+</think>
+<answer>94 - 92 + 42</answer>
+
+[wrong_value] val-00035  numbers [55, 98, 61]  target 18
+98 - 61 - 55
+</think>
+<answer>98 - 61 - 55</answer>
+
+[wrong_numbers] val-00001  numbers [13, 5, 46, 13]  target 5
+46 - 13 - 5
+</think>
+<answer>46 - 13 - 5</answer>
+
+[wrong_value] val-00028  numbers [32, 63, 5, 42]  target 6
+63 - 5 - 42 + 32
+</think>
+<answer>63 - 5 - 42 + 32</answer>
+
+[wrong_value] val-00190  numbers [16, 53, 53, 10]  target 100
+16 + 53 - 53 + 10
+</think>
+<answer>16 + 53 - 53 + 10</answer>
+
+[wrong_value] val-00012  numbers [23, 16, 12, 23]  target 4
+23 - 16 + 12 - 23
+</think>
+<answer>23 - 16 + 12 - 23</answer>
+
+[wrong_value] val-00026  numbers [60, 59, 36]  target 36
+60 - 59 + 36
+</think>
+<answer>60 - 59 + 36</answer>
+
+[wrong_value] val-00031  numbers [98, 73, 95]  target 70
+98 - 73 + 95
+</think>
+<answer>98 - 73 + 95</answer>
+
+[wrong_value] val-00116  numbers [8, 19, 15, 38]  target 36
+8 + 19 - 15 - 38
+</think>
+<answer>8 + 19 - 15 - 38</answer>
+
+[wrong_value] val-00078  numbers [56, 21, 58, 78]  target 15
+78 - 58 + 56 - 21
+</think>
+<answer>78 - 58 + 56 - 21</answer>
+
+[wrong_value] val-00006  numbers [25, 86, 72, 96]  target 37
+96 - 86 + 72 - 25
+</think>
+<answer>96 - 86 + 72 - 25</answer>
+
+[wrong_value] val-00011  numbers [93, 79, 74, 95]  target 69
+95 - 93 + 79 - 74
+</think>
+<answer>95 - 93 + 79 - 74</answer>
+
+[wrong_value] val-00114  numbers [50, 5, 100]  target 3
+100 - 5 - 50
+</think>
+<answer>100 - 5 - 50</answer>
+
+[wrong_value] val-00155  numbers [11, 41, 3, 79]  target 29
+79 - 41 - 3 - 11
+</think>
+<answer>79 - 41 - 3 - 11</answer>
+
+[wrong_value] val-00149  numbers [2, 33, 3]  target 32
+33 - 2 - 3
+</think>
+<answer>33 - 2 - 3</answer>
+
+===== grpo_main_step400 =====
+
+[wrong_value] val-00147  numbers [3, 17, 85, 79]  target 51
+85 - 79 + 17 - 3
+</think>
+<answer>85 - 79 + 17 - 3</answer>
+
+[wrong_value] val-00036  numbers [13, 8, 70, 11]  target 80
+70 - 13 + 8 + 11
+</think>
+<answer>70 - 13 + 8 + 11</answer>
+
+[wrong_value] val-00001  numbers [13, 5, 46, 13]  target 5
+46 - 13 - 5 - 13
+</think>
+<answer>46 - 13 - 5 - 13</answer>
+
+[wrong_value] val-00029  numbers [11, 20, 27]  target 3
+27 - 20 + 11
+</think>
+<answer>27 - 20 + 11</answer>
+
+[wrong_value] val-00194  numbers [16, 68, 8]  target 92
+8 + 68 - 16
+</think>
+<answer>8 + 68 - 16</answer>
+
+[wrong_value] val-00012  numbers [23, 16, 12, 23]  target 4
+23 - 16 + 12 - 23
+</think>
+<answer>23 - 16 + 12 - 23</answer>
+
+[wrong_value] val-00027  numbers [19, 44, 36]  target 11
+44 - 36 + 19
+</think>
+<answer>44 - 36 + 19</answer>
+
+[wrong_value] val-00032  numbers [20, 7, 52, 27]  target 38
+52 + 27 - 7 - 20
+</think>
+<answer>52 + 27 - 7 - 20</answer>
+
+[wrong_value] val-00118  numbers [37, 91, 2, 39]  target 87
+91 - 37 + 39 - 2
+</think>
+<answer>91 - 37 + 39 - 2</answer>
+
+[wrong_value] val-00080  numbers [91, 79, 7, 56]  target 37
+91 - 79 + 7 - 56
+</think>
+<answer>91 - 79 + 7 - 56</answer>
+
+[wrong_value] val-00006  numbers [25, 86, 72, 96]  target 37
+96 - 86 + 72 - 25
+</think>
+<answer>96 - 86 + 72 - 25</answer>
+
+[wrong_value] val-00011  numbers [93, 79, 74, 95]  target 69
+95 + 93 - 79 - 74
+</think>
+<answer>95 + 93 - 79 - 74</answer>
+
+[wrong_value] val-00116  numbers [8, 19, 15, 38]  target 36
+38 - 19 + 15 - 8
+</think>
+<answer>38 - 19 + 15 - 8</answer>
+
+[wrong_numbers] val-00161  numbers [21, 31, 11]  target 21
+31 - 30 + 11
+</think>
+<answer>31 - 30 + 11</answer>
+
+[wrong_numbers] val-00155  numbers [11, 41, 3, 79]  target 29
+79 - 71 + 3 - 41
+</think>
+<answer>79 - 71 + 3 - 41</answer>
+
+===== sft_main_step625 =====
+
+[wrong_value] val-00139  numbers [16, 42, 44, 68]  target 35
+</think>
+<answer>(16 + 42) - (44 - 68)</answer>
+
+[wrong_value] val-00033  numbers [20, 8, 5]  target 32
+</think>
+<answer>5 + (20 + 8)</answer>
+
+[wrong_value] val-00001  numbers [13, 5, 46, 13]  target 5
+</think>
+<answer>(13 - 5) - (46 / 13)</answer>
+
+[wrong_value] val-00025  numbers [56, 61, 52, 40]  target 60
+</think>
+<answer>(56 + 61) - (52 + 40)</answer>
+
+[wrong_value] val-00193  numbers [19, 79, 74, 2]  target 57
+</think>
+<answer>(19 + 79) - (74 + 2)</answer>
+
+[wrong_value] val-00009  numbers [3, 68, 19, 35]  target 37
+</think>
+<answer>(3 + 68) - (19 + 35)</answer>
+
+[wrong_value] val-00023  numbers [26, 87, 69, 7]  target 13
+</think>
+<answer>(26 - 87) + (69 + 7)</answer>
+
+[wrong_value] val-00028  numbers [32, 63, 5, 42]  target 6
+</think>
+<answer>(32 - 63) + (5 + 42)</answer>
+
+[wrong_value] val-00113  numbers [99, 47, 4, 44]  target 4
+</think>
+<answer>(99 - 47) / (44 - 4)</answer>
+
+[wrong_value] val-00073  numbers [40, 9, 2, 73]  target 88
+</think>
+<answer>(40 + 9) + (2 + 73)</answer>
+
+[wrong_value] val-00004  numbers [6, 3, 55, 82]  target 87
+</think>
+<answer>(6 + 3) + (55 + 82)</answer>
+
+[wrong_value] val-00008  numbers [22, 62, 21]  target 19
+</think>
+<answer>21 - (62 / 22)</answer>
+
+[wrong_value] val-00109  numbers [11, 12, 73, 34]  target 84
+</think>
+<answer>(11 + 12) + (73 - 34)</answer>
+
+[wrong_value] val-00156  numbers [10, 92, 14, 6]  target 52
+</think>
+<answer>(10 + 92) - (14 + 6)</answer>
+
+[wrong_value] val-00147  numbers [3, 17, 85, 79]  target 51
+</think>
+<answer>(3 * 17) - (85 - 79)</answer>
+
+===== grpo_from_sft_step400 =====
+
+[wrong_value] val-00171  numbers [10, 38, 83, 36]  target 1
+</think>
+<answer>(83 - 36) - (10 + 38)</answer>
+
+[wrong_value] val-00037  numbers [11, 47, 71, 87]  target 74
+</think>
+<answer>(71 + 87) - (47 + 11)</answer>
+
+[wrong_value] val-00001  numbers [13, 5, 46, 13]  target 5
+</think>
+<answer>46 - (13 + (5 * 13))</answer>
+
+[wrong_value] val-00029  numbers [11, 20, 27]  target 3
+</think>
+<answer>27 - (20 + 11)</answer>
+
+[wrong_value] val-00011  numbers [93, 79, 74, 95]  target 69
+</think>
+<answer>(93 + 79) - (74 + 95)</answer>
+
+[wrong_value] val-00025  numbers [56, 61, 52, 40]  target 60
+</think>
+<answer>(56 + 61) - (52 + 40)</answer>
+
+[wrong_value] val-00033  numbers [20, 8, 5]  target 32
+</think>
+<answer>20 + (8 * 5)</answer>
+
+[wrong_value] val-00137  numbers [54, 25, 82, 47]  target 64
+</think>
+<answer>(54 + 25) + (82 - 47)</answer>
+
+[wrong_value] val-00087  numbers [2, 29, 73, 46]  target 31
+</think>
+<answer>(29 + 73) - (46 + 2)</answer>
+
+[wrong_value] val-00004  numbers [6, 3, 55, 82]  target 87
+</think>
+<answer>(6 + 3) + (55 + 82)</answer>
+
+[wrong_value] val-00010  numbers [15, 65, 15, 1]  target 50
+</think>
+<answer>(65 - 1) - (15 + 15)</answer>
+
+[wrong_value] val-00134  numbers [78, 66, 55, 5]  target 70
+</think>
+<answer>(78 - 66) + (55 - 5)</answer>
+
+[wrong_value] val-00187  numbers [7, 31, 44, 7]  target 27
+</think>
+<answer>(7 + 31) - (44 - 7)</answer>
+
+[wrong_value] val-00182  numbers [90, 9, 30, 70]  target 18
+</think>
+<answer>(90 - 9) - (70 - 30)</answer>
+
+[wrong_value] val-00049  numbers [85, 15, 5]  target 2
+</think>
+<answer>85 - (15 * 5)</answer>
+
+===== grpo_random_reward_step400 =====
+
+[wrong_value] val-00113  numbers [99, 47, 4, 44]  target 4
+(99 - 47) * 44 / 4
+</think>
+<answer>(99 - 47) * 44 / 4</answer>
+
+[wrong_value] val-00030  numbers [46, 43, 91]  target 2
+(46 - 43) * 91
+</think>
+<answer>(46 - 43) * 91</answer>
+
+[wrong_value] val-00001  numbers [13, 5, 46, 13]  target 5
+(13 - 5) * 46 / 13
+</think>
+<answer>(13 - 5) * 46 / 13</answer>
+
+[wrong_value] val-00023  numbers [26, 87, 69, 7]  target 13
+(26 - 87) * 69 / 7
+</think>
+<answer>(26 - 87) * 69 / 7</answer>
+
+[wrong_value] val-00150  numbers [67, 57, 39]  target 29
+(67 - 57) * 39
+</think>
+<answer>(67 - 57) * 39</answer>
+
+[wrong_value] val-00008  numbers [22, 62, 21]  target 19
+(22 - 62) * 21
+</think>
+<answer>(22 - 62) * 21</answer>
+
+[wrong_value] val-00173  numbers [98, 63, 29, 80]  target 52
+(98 - 63) * 29 / 80
+</think>
+<answer>(98 - 63) * 29 / 80</answer>
+
+[wrong_value] val-00179  numbers [21, 7, 31]  target 28
+(21 - 7) * 31
+</think>
+<answer>(21 - 7) * 31</answer>
+
+[wrong_value] val-00021  numbers [39, 96, 8]  target 27
+(39 * 8) - 96
+</think>
+<answer>(39 * 8) - 96</answer>
+
+[wrong_value] val-00025  numbers [56, 61, 52, 40]  target 60
+(56 - 61) * 52 / 40
+</think>
+<answer>(56 - 61) * 52 / 40</answer>
+
+[wrong_value] val-00199  numbers [17, 37, 24, 15]  target 68
+(17 - 37) * 24 + 15
+</think>
+<answer>(17 - 37) * 24 + 15</answer>
+
+[wrong_value] val-00091  numbers [69, 41, 3, 32]  target 68
+(69 - 41) * 32 / 3
+</think>
+<answer>(69 - 41) * 32 / 3</answer>
+
+[wrong_value] val-00061  numbers [32, 5, 33]  target 5
+(32 - 5) * 33
+</think>
+<answer>(32 - 5) * 33</answer>
+
+[wrong_value] val-00004  numbers [6, 3, 55, 82]  target 87
+(6 * 55) + 82 - 3
+</think>
+<answer>(6 * 55) + 82 - 3</answer>
+
+[wrong_numbers] val-00007  numbers [63, 23, 19]  target 21
+(63 - 23) * 19 / 3
+</think>
+<answer>(63 - 23) * 19 / 3</answer>
